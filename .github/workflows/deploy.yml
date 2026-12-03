@@ -15,7 +15,7 @@ on:
   # Just remove the leading '#' from each of the three lines.
   #
   push:
-  branches: [main]
+    branches: [main]
 permissions:
   contents: read
   pages: write
