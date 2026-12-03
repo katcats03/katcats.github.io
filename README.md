@@ -321,7 +321,7 @@ This drives your name, bio, contact info, and every social link across the entir
 
 ```json
 {
-  "name": "Katherine Daneyda Pérez Sevilla",
+  "name": "Daneyda Pérez Sevilla",
   "title": "Data Analyst | Business Intelligence | Process Improvement & Automation | Sustainability",
   "photo": "/images/personal/portrait.png",
   "email": "daneyda0397@gmail.com",
