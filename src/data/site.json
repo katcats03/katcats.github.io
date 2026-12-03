@@ -44,34 +44,29 @@
   ],
   "navExternal": [
     {
-      "label": "Blog",
-      "desc": "Writing on design, process, and what I'm learning",
-      "personalKey": "blog",
-      "urlTemplate": "{value}"
-    },
-    {
+
       "label": "GitHub",
       "desc": "Open-source work and side experiments",
       "personalKey": "github",
-      "urlTemplate": "https://github.com/{value}"
+      "urlTemplate": "https://github.com/katcats03"
     },
     {
       "label": "LinkedIn",
       "desc": "Professional profile and recommendations",
       "personalKey": "linkedin",
-      "urlTemplate": "https://linkedin.com/in/{value}"
+      "urlTemplate": "https://www.linkedin.com/in/daneyda-perez-sevilla-495049163/"
     },
     {
       "label": "Email",
       "desc": "Best way to reach me for project inquiries",
       "personalKey": "email",
-      "urlTemplate": "mailto:{value}"
+      "urlTemplate": "daneyda0397@gmail.com"
     },
     {
       "label": "Phone",
       "desc": "Available for calls by appointment",
       "personalKey": "phone",
-      "urlTemplate": "tel:{value}"
+      "urlTemplate": "+(506) 8639-4032"
     }
   ],
   "serviceSites": [
