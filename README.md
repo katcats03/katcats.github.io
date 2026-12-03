@@ -331,7 +331,7 @@ This drives your name, bio, contact info, and every social link across the entir
   "github": "https://github.com/katcats03",
   "yearsExperience": "2+",
   "volunteer": "Role, Organization · Year–Year",
-  "heroSocialLinks": ["github", "linkedin"],
+  "heroSocialLinks": ["https://github.com/katcats03" , "https://www.linkedin.com/in/daneyda-perez-sevilla-495049163/"]
   "bio": "Beyond data, creating impact through analytics, process improvement, automation, and sustainability..",
   "aboutLong": "I am a data-driven professional with experience in analytics, process improvement, automation, and sustainability initiatives. My background combines operational excellence, business intelligence, and data analysis to identify opportunities, optimize processes, and support strategic decision-making. I am particularly interested in projects where data can drive both business performance and sustainable outcomes."
 }
