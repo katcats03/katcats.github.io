@@ -1,16 +1,17 @@
 {
-  "title": "Your Name Here | Creative Portfolio",
-  "description": "Portfolio of a designer, developer, and creator. Browse work spanning web, visual design, 3D, video, and more — then reach out.",
-  "ogSiteName": "Portfolio",
-  "shortName": "FOLIO",
-  "tagline": "Designing experiences · Building products · Telling stories",
+  "title": "Katherine Daneyda Pérez Sevilla | Data Analytics Portfolio",
+  "description": "Portfolio showcasing data analytics, business intelligence, process improvement, automation, and sustainability projects. Explore dashboards, data-driven solutions, and business insights.",
+  "ogSiteName": "Katherine Pérez Portfolio",
+  "shortName": "KDP",
+  "tagline": "Beyond Data, Creating Impact",
   "themeStorageKey": "portfolio-theme",
   "web3formsKey": "YOUR_WEB3FORMS_KEY_HERE",
   "footerAttribution": {
     "builder": "Built with this open-source template",
-    "builderUrl": "https://github.com/your-github-handle",
-    "host": "Hosted on your platform of choice",
-    "hostUrl": "https://yourdomain.com"
+    "host": "Hosted with GitHub Pages",
+    "hostUrl": "https://katcats03.github.io"
+  }
+}
   },
   "retroTvCount": 21,
   "seoKeywords": [
