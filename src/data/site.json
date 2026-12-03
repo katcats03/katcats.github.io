@@ -10,37 +10,20 @@
     "builder": "Built with this open-source template",
     "host": "Hosted with GitHub Pages",
     "hostUrl": "https://katcats03.github.io"
-  }
-}
   },
+  
   "retroTvCount": 21,
   "seoKeywords": [
-    "Creative Portfolio",
-    "Web Designer",
-    "Visual Artist",
-    "UI/UX Design",
-    "Front-End Developer",
-    "3D Artist",
-    "Motion Graphics",
-    "Brand Identity",
-    "Freelance Designer",
-    "Video Editor",
-    "Photography",
-    "Illustration",
-    "Digital Art",
-    "Graphic Design",
-    "Interactive Design",
-    "Product Design",
-    "Creative Direction",
-    "Art Direction",
-    "Full-Stack Developer",
-    "Animator",
-    "Typographer",
-    "Storyteller",
-    "Open to Work",
-    "Available for Projects",
-    "Design Systems",
-    "Visual Storytelling"
+   "Data Analytics",
+    "Business Intelligence",
+    "Power BI",
+    "SQL",
+    "Python",
+    "Process Improvement",
+    "Automation",
+    "Sustainability",
+    "Data Visualization",
+    "Dashboard Development"
   ],
   "navExternal": [
     {
