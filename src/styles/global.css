@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: rgb(99 102 241);
-  --color-highlight: rgb(14 165 233);
+  --color-accent: rgb(47 93 80);
+  --color-highlight: rgb(163 184 108);
 
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -26,10 +26,10 @@
     --text-dimmer: #475569;
     --border: rgba(255, 255, 255, 0.06);
     --border-hover: rgba(99, 102, 241, 0.4);
-    --accent: #6366f1;
-    --accent-blue: #3b82f6;
-    --neon: #0ea5e9;
-    --neon-glow: rgba(14, 165, 233, 0.25);
+--accent: #2F5D50;
+--accent-blue: #6B8F71;
+--neon: #A3B86C;
+--neon-glow: rgba(163, 184, 108, 0.25);
     --scrollbar-track: #0f172a;
     --scrollbar-thumb: #334155;
     --scrollbar-thumb-hover: #475569;
@@ -69,8 +69,8 @@
     background-color: var(--bg);
     color: var(--text);
     background-image:
-      radial-gradient(ellipse at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
-      radial-gradient(ellipse at 100% 100%, rgba(14, 165, 233, 0.15) 0%, transparent 60%);
+  radial-gradient(ellipse at 0% 0%, rgba(47, 93, 80, 0.18) 0%, transparent 60%),
+  radial-gradient(ellipse at 100% 100%, rgba(107, 143, 113, 0.18) 0%, transparent 60%);
     background-attachment: fixed;
     transition:
       background-color 0.3s ease,
@@ -152,7 +152,12 @@
 
 @layer utilities {
   .gradient-text {
-    background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 50%, #a855f7 100%);
+  background: linear-gradient(
+    135deg,
+    #2F5D50 0%,
+    #6B8F71 50%,
+    #A3B86C 100%
+  );
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -191,7 +196,7 @@
     display: inline-block;
     position: relative;
     padding: 0.875rem 2rem;
-    background: linear-gradient(135deg, #6366f1, #0ea5e9);
+    background: linear-gradient(135deg, #2F5D50, #6B8F71);
     border-radius: 0.5rem;
     font-weight: 600;
     color: #fff;
@@ -285,7 +290,7 @@
     left: 0;
     width: 0;
     height: 2px;
-    background: linear-gradient(90deg, #6366f1, #0ea5e9);
+    background: linear-gradient(90deg, #2F5D50, #A3B86C);
     transition: width 0.3s ease;
     border-radius: 1px;
   }
