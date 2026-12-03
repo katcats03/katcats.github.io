@@ -1,29 +1,29 @@
 [
   {
-    "name": "Google UX Design Certificate",
-    "issuer": "Google / Coursera",
-    "date": "May 2026",
+    "name": "ONE – Oracle Next Education | Data Science (Tech Foundation G8)",
+    "issuer": "Alura LATAM",
+    "date": "Jan - Aug 2025",
     "status": "Earned",
     "type": "certification",
-    "description": "Seven-course program covering UX research, wireframing, prototyping, and usability testing. Emphasis on human-centered design principles and building accessible, inclusive user experiences.",
+    "description": "Comprehensive training in Data Analytics and Data Science, covering SQL, MySQL, Python, Pandas, NumPy, statistics, data visualization, machine learning, AI, and relational databases, alongside programming fundamentals and professional development.",
     "credentialUrl": ""
   },
   {
-    "name": "Freelance Business Foundations",
-    "issuer": "CreativeLive",
-    "date": "December 2025",
+    "name": "Data Analytics Specialization",
+    "issuer": "Universidad BAC",
+    "date": "Jan - Oct 2025",
     "status": "Earned",
     "type": "certification",
-    "description": "Business-side program covering client acquisition, proposal writing, contracts, pricing strategy, and scope management. A practical toolkit for running an independent creative practice.",
+    "description": "Professional training in SQL, data cleaning and transformation, Power BI, data visualization, and data storytelling, focused on turning data into actionable business insights.",
     "credentialUrl": ""
   },
   {
-    "name": "Motion Design with After Effects",
-    "issuer": "School of Motion",
-    "date": "August 2024",
-    "status": "Completed",
-    "type": "professional-development",
-    "description": "Motion principles, keyframe animation, easing curves, and compositing applied to title sequences, UI animations, and explainer video production.",
+    "name": "Analytics Program",
+    "issuer": "CETAV",
+    "date": "Target Q1 2027",
+    "status": "In Progress",
+    "type": "certification",
+    "description": "Business-oriented training in Data Analytics, covering SQL, MySQL, Python, statistics, and Power BI, alongside technical English. Focused on developing practical analytical skills to address business needs, support data-driven decision-making, and solve real-world challenges.",
     "credentialUrl": ""
   },
   {
