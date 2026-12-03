@@ -1,4 +1,7 @@
 ---
+const base = import.meta.env.BASE_URL;
+---
+---
 import Layout from '../layouts/Layout.astro';
 import personalData from '../data/personal.json';
 
@@ -9,7 +12,7 @@ const title = `Privacy Policy | ${personalData.name}`;
 <Layout title={title} description={`Privacy policy for ${personalData.name}'s portfolio website.`}>
   <main id="main-content" class="policy-page">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-24">
-      <a href={`${base}`}  class="back-link">← Back to portfolio</a>
+      <a href="/" class="back-link">← Back to portfolio</a>
 
       <h1 class="text-3xl sm:text-4xl font-bold mt-8 mb-2 gradient-text">Privacy Policy</h1>
       <p class="text-slate-500 text-sm mb-12">Last updated: January {currentYear}</p>
