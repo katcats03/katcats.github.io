@@ -321,24 +321,19 @@ This drives your name, bio, contact info, and every social link across the entir
 
 ```json
 {
-  "name": "Your Name Here",
-  "title": "Creative Professional",
+  "name": "Katherine Daneyda Pérez Sevilla",
+  "title": "Data Analyst | Business Intelligence | Process Improvement & Automation | Sustainability",
   "photo": "/images/personal/portrait.png",
-  "email": "hello@yourdomain.com",
-  "phone": "(000) 000-0000",
-  "phoneTel": "+10000000000",
-  "location": "City, State",
-  "linkedin": "your-linkedin-handle",
-  "github": "your-github-handle",
-  "instagram": "",
-  "twitter": "",
-  "blog": "https://yourblog.com",
-  "education": "Your Degree, Your University",
-  "yearsExperience": "5+",
+  "email": "daneyda0397@gmail.com",
+  "phone": "(+(506)8639-4032",
+  "location": "San José, Costa Rica",
+  "linkedin": "https://www.linkedin.com/in/daneyda-perez-sevilla-495049163/",
+  "github": "https://github.com/katcats03",
+  "yearsExperience": "2+",
   "volunteer": "Role, Organization · Year–Year",
   "heroSocialLinks": ["github", "linkedin"],
-  "bio": "Short tagline that appears under your name on the hero.",
-  "aboutLong": "Full biography shown in the About section."
+  "bio": "Beyond data, creating impact through analytics, process improvement, automation, and sustainability..",
+  "aboutLong": "I am a data-driven professional with experience in analytics, process improvement, automation, and sustainability initiatives. My background combines operational excellence, business intelligence, and data analysis to identify opportunities, optimize processes, and support strategic decision-making. I am particularly interested in projects where data can drive both business performance and sustainable outcomes."
 }
 ```
 
