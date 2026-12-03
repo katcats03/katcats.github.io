@@ -1,14 +1,28 @@
+
 ---
 import personal from '../data/personal.json';
 import skillsData from '../data/skills.json';
 import certsData from '../data/certifications.json';
 import expertiseFile from '../data/expertise.json';
 import projectsFile from '../data/projects.json';
+
 const expertiseData = expertiseFile.items;
 const resumeProjects = projectsFile.items.filter(p => (p as any).resume);
 
 const earnedCerts = certsData.filter(c => c.status === 'Earned');
 const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
+
+// Normalize contact links
+const email = personal.email.trim();
+const phone = personal.phone.replace(/[^\d+]/g, '');
+
+const linkedin = personal.linkedin.startsWith('http')
+  ? personal.linkedin
+  : `https://www.linkedin.com/in/${personal.linkedin}`;
+
+const github = personal.github.startsWith('http')
+  ? personal.github
+  : `https://github.com/${personal.github}`;
 ---
 
 <div class="print-only" id="resume-print">
@@ -18,10 +32,25 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
       <h1 class="resume-name">{personal.name}</h1>
       <p class="resume-title">{personal.title}</p>
     </div>
+
     <div class="header-right">
-      <div>{personal.email} · {personal.phone}</div>
-      <div>{personal.location}</div>
-      <div>linkedin.com/in/{personal.linkedin} · github.com/{personal.github}</div>
+      <div>
+        <a href={`mailto:${email}`}>{email}</a>
+        ·
+        <a href={`tel:${phone}`}>{personal.phone}</a>
+      </div>
+
+      <div>{personal.addressLocality}</div>
+
+      <div>
+        <a href={linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+        ·
+        <a href={github} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+      </div>
     </div>
   </header>
 
@@ -34,11 +63,14 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
 
   <section class="resume-section">
     <h2 class="section-title">Technical Skills</h2>
+
     <div class="skills-grid">
       {skillsData.categories.map(category => (
         <div class="skill-row">
           <span class="skill-category">{category.title}</span>
-          <span class="skill-items">{category.skills.map(s => s.name).join(' · ')}</span>
+          <span class="skill-items">
+            {category.skills.map(s => s.name).join(' · ')}
+          </span>
         </div>
       ))}
     </div>
@@ -46,20 +78,26 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
 
   <section class="resume-section">
     <h2 class="section-title">Areas of Expertise</h2>
-    <p class="body-text">{expertiseData.map(e => e.title).join('  ·  ')}</p>
+    <p class="body-text">
+      {expertiseData.map(e => e.title).join(' · ')}
+    </p>
   </section>
 
   <section class="resume-section">
     <h2 class="section-title">Certifications</h2>
+
     <div class="cert-list">
       {earnedCerts.map(cert => (
         <span class="cert-item cert-earned">
-          <span class="cert-mark">✓</span>{cert.name}
+          <span class="cert-mark">✓</span>
+          {cert.name}
         </span>
       ))}
+
       {inProgressCerts.map(cert => (
         <span class="cert-item cert-planned">
-          <span class="cert-mark">○</span>{cert.name} — {cert.date}
+          <span class="cert-mark">○</span>
+          {cert.name} — {cert.date}
         </span>
       ))}
     </div>
@@ -67,13 +105,17 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
 
   <section class="resume-section">
     <h2 class="section-title">Notable Projects</h2>
+
     <div class="projects-list">
       {resumeProjects.map(project => project && (
         <div class="project-item">
           <div class="project-header">
             <span class="project-title">{project.title}</span>
-            <span class="project-tags">{project.tags.slice(0, 4).join(' · ')}</span>
+            <span class="project-tags">
+              {project.tags.slice(0, 4).join(' · ')}
+            </span>
           </div>
+
           <p class="project-desc">{project.description}</p>
         </div>
       ))}
@@ -139,6 +181,11 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
     padding-top: 4px;
   }
 
+  .header-right a {
+    color: inherit;
+    text-decoration: none;
+  }
+
   .header-rule {
     border: none;
     border-top: 2px solid #000;
@@ -167,7 +214,6 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
     color: #000;
   }
 
-  /* Skills */
   .skills-grid {
     display: grid;
     gap: 2px 0;
@@ -190,7 +236,6 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
     color: #111;
   }
 
-  /* Certifications */
   .cert-list {
     display: flex;
     flex-wrap: wrap;
@@ -227,7 +272,6 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
     font-weight: 400;
   }
 
-  /* Projects */
   .projects-list {
     display: flex;
     flex-direction: column;
@@ -267,7 +311,6 @@ const inProgressCerts = certsData.filter(c => c.status !== 'Earned');
     line-height: 1.4;
   }
 
-  /* Education + Volunteer side by side */
   .resume-footer-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
