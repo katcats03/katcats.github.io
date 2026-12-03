@@ -1,3 +1,4 @@
+
 interface PersonalData {
   [key: string]: string | string[];
 }
@@ -8,16 +9,29 @@ interface SocialConfig {
   icon: string;
 }
 
-// {v} in urlTemplate is replaced with the raw handle value from personal.json at call time.
+// URL templates support usernames/handles.
+// Full URLs stored in personal.json are also accepted.
 const SOCIAL_CONFIG: Record<string, SocialConfig> = {
-  github: { label: 'GitHub', urlTemplate: 'https://github.com/{v}', icon: 'simple-icons:github' },
+  github: {
+    label: 'GitHub',
+    urlTemplate: 'https://github.com/{v}',
+    icon: 'simple-icons:github',
+  },
   linkedin: {
     label: 'LinkedIn',
-    urlTemplate: 'https://linkedin.com/in/{v}',
+    urlTemplate: 'https://www.linkedin.com/in/{v}',
     icon: 'simple-icons:linkedin',
   },
-  gitlab: { label: 'GitLab', urlTemplate: 'https://gitlab.com/{v}', icon: 'simple-icons:gitlab' },
-  twitter: { label: 'X (Twitter)', urlTemplate: 'https://x.com/{v}', icon: 'simple-icons:x' },
+  gitlab: {
+    label: 'GitLab',
+    urlTemplate: 'https://gitlab.com/{v}',
+    icon: 'simple-icons:gitlab',
+  },
+  twitter: {
+    label: 'X (Twitter)',
+    urlTemplate: 'https://x.com/{v}',
+    icon: 'simple-icons:x',
+  },
   instagram: {
     label: 'Instagram',
     urlTemplate: 'https://instagram.com/{v}',
@@ -28,11 +42,31 @@ const SOCIAL_CONFIG: Record<string, SocialConfig> = {
     urlTemplate: 'https://youtube.com/@{v}',
     icon: 'simple-icons:youtube',
   },
-  twitch: { label: 'Twitch', urlTemplate: 'https://twitch.tv/{v}', icon: 'simple-icons:twitch' },
-  telegram: { label: 'Telegram', urlTemplate: 'https://t.me/{v}', icon: 'simple-icons:telegram' },
-  signal: { label: 'Signal', urlTemplate: 'https://signal.me/#p/{v}', icon: 'simple-icons:signal' },
-  blog: { label: 'Blog', urlTemplate: '{v}', icon: 'simple-icons:rss' },
-  reddit: { label: 'Reddit', urlTemplate: 'https://reddit.com/u/{v}', icon: 'simple-icons:reddit' },
+  twitch: {
+    label: 'Twitch',
+    urlTemplate: 'https://twitch.tv/{v}',
+    icon: 'simple-icons:twitch',
+  },
+  telegram: {
+    label: 'Telegram',
+    urlTemplate: 'https://t.me/{v}',
+    icon: 'simple-icons:telegram',
+  },
+  signal: {
+    label: 'Signal',
+    urlTemplate: 'https://signal.me/#p/{v}',
+    icon: 'simple-icons:signal',
+  },
+  blog: {
+    label: 'Blog',
+    urlTemplate: '{v}',
+    icon: 'simple-icons:rss',
+  },
+  reddit: {
+    label: 'Reddit',
+    urlTemplate: 'https://reddit.com/u/{v}',
+    icon: 'simple-icons:reddit',
+  },
   hackernews: {
     label: 'Hacker News',
     urlTemplate: 'https://news.ycombinator.com/user?id={v}',
@@ -65,8 +99,7 @@ const SOCIAL_CONFIG: Record<string, SocialConfig> = {
   },
 };
 
-// Controls the render order when no filterKeys argument is given.
-// Add new platform keys here to make them appear; order determines visual sequence.
+// Controls the default display order.
 const DISPLAY_ORDER = [
   'github',
   'linkedin',
@@ -94,22 +127,50 @@ export interface SocialLink {
   icon: string;
 }
 
-// filterKeys lets callers request a subset in a specific order (e.g. heroSocialLinks in personal.json).
-// When omitted, all configured platforms in DISPLAY_ORDER that have a value in personal.json are returned.
-export function getSocialLinks(personal: PersonalData, filterKeys?: string[]): SocialLink[] {
+// Automatically recognizes complete URLs.
+// If the value is only a username, the appropriate template is used.
+function resolveSocialUrl(value: string, config: SocialConfig): string {
+  const cleanValue = value.trim();
+
+  // Already a complete URL: use it without adding another domain.
+  if (/^https?:\/\//i.test(cleanValue)) {
+    return cleanValue;
+  }
+
+  // Recognize domains without an HTTP/HTTPS prefix.
+  if (/^(www\.)?(github\.com|linkedin\.com|gitlab\.com|x\.com|twitter\.com|instagram\.com|youtube\.com|twitch\.tv|t\.me|signal\.me|reddit\.com|news\.ycombinator\.com|lobste\.rs|discogs\.com|codepen\.io|jsfiddle\.net|facebook\.com)\//i.test(cleanValue)) {
+    return `https://${cleanValue}`;
+  }
+
+  // Otherwise, treat the value as a username/handle.
+  return config.urlTemplate.replace('{v}', cleanValue);
+}
+
+// Returns social links in the requested order.
+export function getSocialLinks(
+  personal: PersonalData,
+  filterKeys?: string[]
+): SocialLink[] {
   const order = filterKeys ?? DISPLAY_ORDER;
+
   return order
     .filter((key) => {
       const val = personal[key];
-      return typeof val === 'string' && val.trim() !== '' && SOCIAL_CONFIG[key];
+
+      return (
+        typeof val === 'string' &&
+        val.trim() !== '' &&
+        !!SOCIAL_CONFIG[key]
+      );
     })
     .map((key) => {
       const config = SOCIAL_CONFIG[key];
-      const handle = personal[key] as string;
+      const value = personal[key] as string;
+
       return {
         key,
         label: config.label,
-        url: config.urlTemplate.replace('{v}', handle),
+        url: resolveSocialUrl(value, config),
         icon: config.icon,
       };
     });

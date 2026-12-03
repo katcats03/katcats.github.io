@@ -373,7 +373,7 @@ Controls your site title, SEO, the header links strip, and the Services section 
       "label": "LinkedIn",
       "desc": "Professional profile",
       "personalKey": "linkedin",
-      "urlTemplate": "https://linkedin.com/in/{value}"
+      "urlTemplate": "https://www.linkedin.com/in/daneyda-perez-sevilla-495049163/"
     },
     {
       "label": "Email",
