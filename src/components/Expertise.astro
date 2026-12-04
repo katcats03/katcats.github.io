@@ -4,7 +4,7 @@ import expertiseFile from '../data/expertise.json';
 
 type ExpertiseItem = {
   key: string;
-  iconifyIcon: string;
+  icon: string;
   title: string;
   description: string;
 };
@@ -38,7 +38,7 @@ const expertiseData = expertiseFile.items ?? [];
             <div class="expertise-card-header">
               <div class="expertise-icon-wrap" aria-hidden="true">
                 <iconify-icon
-                  icon={item.iconifyIcon}
+                  icon={item.icon}
                   width="27"
                   height="27"
                 />
