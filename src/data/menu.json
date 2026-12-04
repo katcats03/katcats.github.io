@@ -1,52 +1,48 @@
+
 {
   "sections": [
     {
       "label": "About",
       "shortLabel": "About",
       "href": "#about",
-      "desc": "Background, experience, and approach"
+      "desc": "Professional background and career journey"
     },
     {
       "label": "Expertise",
       "shortLabel": "Expertise",
       "href": "#expertise",
-      "desc": "What I focus on and how I work"
+      "desc": "Data analytics and areas of focus"
     },
     {
       "label": "Skills",
       "shortLabel": "Skills",
       "href": "#skills",
-      "desc": "Tools and technologies I use"
-    },
-    {
-      "label": "Portfolio",
-      "shortLabel": "Portfolio",
-      "href": "#portfolio",
-      "desc": "Client and commercial work"
+      "desc": "Technical skills, tools, and technologies"
     },
     {
       "label": "Projects",
       "shortLabel": "Projects",
       "href": "#projects",
-      "desc": "Personal projects and experiments"
+      "desc": "Data analytics projects and practical applications"
     },
     {
-      "label": "Certifications",
-      "shortLabel": "Certs",
-      "href": "#certifications",
-      "desc": "Training, courses, and credentials"
+      "label": "Experience",
+      "shortLabel": "Experience",
+      "href": "#experience",
+      "desc": "Professional experience and achievements"
     },
     {
-      "label": "Services",
-      "shortLabel": "Services",
-      "href": "#services",
-      "desc": "Sites and projects I run"
+      "label": "Education",
+      "shortLabel": "Education",
+      "href": "#education",
+      "desc": "Academic background and certifications"
     },
     {
       "label": "Contact",
       "shortLabel": "Contact",
       "href": "#contact",
-      "desc": "Start a project or just say hello"
+      "desc": "Professional opportunities and connections"
     }
   ]
 }
+

@@ -1,93 +1,58 @@
+
 {
-  "title": "Daneyda Pérez Sevilla | Data Analytics Portfolio",
-  "description": "Portfolio showcasing data analytics, business intelligence, process improvement, automation, and sustainability projects. Explore dashboards, data-driven solutions, and business insights.",
-  "ogSiteName": "Pérez Portfolio",
+  "title": "Daneyda Pérez Sevilla | Data Analyst Portfolio",
+  "description": "Data Analytics portfolio showcasing business intelligence, SQL, Power BI, process improvement, automation, and sustainability-focused projects. Turning data into meaningful insights and impact.",
+  "ogSiteName": "Daneyda Pérez Sevilla | Data Analytics",
   "shortName": "katcats03",
   "tagline": "Beyond Data, Creating Impact",
   "themeStorageKey": "portfolio-theme",
   "web3formsKey": "YOUR_WEB3FORMS_KEY_HERE",
   "footerAttribution": {
-    "builder": "Built with this open-source template",
+    "builder": "Built with an open-source template",
     "host": "Hosted with GitHub Pages",
     "hostUrl": "https://katcats03.github.io"
   },
-  
   "retroTvCount": 21,
   "seoKeywords": [
-   "Data Analytics",
+    "Data Analytics",
+    "Data Analyst",
     "Business Intelligence",
     "Power BI",
     "SQL",
     "Python",
-    "Process Improvement",
-    "Automation",
-    "Sustainability",
+    "DAX",
     "Data Visualization",
-    "Dashboard Development"
+    "Process Improvement",
+    "Process Automation",
+    "Statistical Analysis",
+    "Sustainability Analytics",
+    "Green Technology"
   ],
   "navExternal": [
     {
-
       "label": "GitHub",
-      "desc": "Open-source work and side experiments",
+      "desc": "Data analytics projects, SQL, Python, and code repositories",
       "personalKey": "github",
       "urlTemplate": "https://github.com/katcats03"
     },
     {
       "label": "LinkedIn",
-      "desc": "Professional profile and recommendations",
+      "desc": "Professional background, experience, and career updates",
       "personalKey": "linkedin",
       "urlTemplate": "https://www.linkedin.com/in/daneyda-perez-sevilla-495049163/"
     },
     {
       "label": "Email",
-      "desc": "Best way to reach me for project inquiries",
+      "desc": "Get in touch for professional opportunities and collaborations",
       "personalKey": "email",
       "urlTemplate": "daneyda0397@gmail.com"
     },
     {
       "label": "Phone",
-      "desc": "Available for calls by appointment",
+      "desc": "Available for professional contact by appointment",
       "personalKey": "phone",
       "urlTemplate": "+(506) 8639-4032"
     }
   ],
-  "serviceSites": [
-    {
-      "badge": "Client Work",
-      "badgeColor": "#6366f1",
-      "cardAccent": "#6366f1",
-      "glowColor": "rgba(99, 102, 241, 0.12)",
-      "iconBg": "rgba(99, 102, 241, 0.1)",
-      "iconBorder": "rgba(99, 102, 241, 0.18)",
-      "iconType": "web",
-      "name": "YourStudio.co",
-      "url": "https://yourstudio.co",
-      "description": "A dedicated space for client work — branding, web builds, campaigns, and everything in between. Full-service creative from concept through delivery, built on clear communication and no surprises.",
-      "features": [
-        "Brand Identity & Visual Systems",
-        "Web Design & Development",
-        "Campaign Creative & Direction"
-      ],
-      "ctaText": "View Studio Work"
-    },
-    {
-      "badge": "Side Project",
-      "badgeColor": "#10b981",
-      "cardAccent": "#10b981",
-      "glowColor": "rgba(16, 185, 129, 0.15)",
-      "iconBg": "rgba(16, 185, 129, 0.1)",
-      "iconBorder": "rgba(16, 185, 129, 0.2)",
-      "iconType": "server",
-      "name": "YourProject.io",
-      "url": "https://yourproject.io",
-      "description": "A personal project built to scratch an itch — self-hosted, self-managed, and entirely my own problem to maintain. Independent, opinionated, and shipped without a committee.",
-      "features": [
-        "Self-Hosted & Fully Independent",
-        "Iterating in Public",
-        "Built for One Person: Me"
-      ],
-      "ctaText": "Check It Out"
-    }
-  ]
+  "serviceSites": []
 }

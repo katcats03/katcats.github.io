@@ -1,64 +1,58 @@
+
 {
   "section": {
-    "eyebrow": "What I work with",
+    "eyebrow": "Tools & Technologies",
     "heading": "Technical Arsenal"
   },
   "categories": [
     {
-      "title": "Design & Illustration",
+      "title": "Business Intelligence & Visualization",
       "skills": [
-        { "name": "Figma",       "icon": "simple-icons:figma" },
-        { "name": "Photoshop",   "icon": "simple-icons:adobephotoshop" },
-        { "name": "Illustrator", "icon": "simple-icons:adobeillustrator" },
-        { "name": "Blender",     "icon": "simple-icons:blender" },
-        { "name": "Sketch",      "icon": "simple-icons:sketch" }
+        { "name": "Power BI", "icon": "simple-icons:powerbi" },
+        { "name": "DAX", "icon": "simple-icons:powerbi" },
+        { "name": "Excel", "icon": "simple-icons:microsoftexcel" }
       ]
     },
     {
-      "title": "Web & Frontend",
+      "title": "Databases & SQL",
       "skills": [
-        { "name": "HTML5",      "icon": "simple-icons:html5" },
-        { "name": "CSS3",       "icon": "simple-icons:css3" },
-        { "name": "JavaScript", "icon": "simple-icons:javascript" },
-        { "name": "TypeScript", "icon": "simple-icons:typescript" },
-        { "name": "React",      "icon": "simple-icons:react" },
-        { "name": "Bootstrap",  "icon": "simple-icons:bootstrap" }
+        { "name": "MySQL", "icon": "simple-icons:mysql" },
+        { "name": "SQL", "icon": "simple-icons:postgresql" }
       ]
     },
     {
-      "title": "Motion, 3D & Video",
+      "title": "Programming & Data Analysis",
       "skills": [
-        { "name": "Three.js",     "icon": "simple-icons:threedotjs" },
-        { "name": "After Effects","icon": "simple-icons:adobeaftereffects" },
-        { "name": "Premiere Pro", "icon": "simple-icons:adobepremierepro" },
-        { "name": "Photoshop",    "icon": "simple-icons:adobephotoshop" }
+        { "name": "Python", "icon": "simple-icons:python" },
+        { "name": "Pandas", "icon": "simple-icons:pandas" },
+        { "name": "NumPy", "icon": "simple-icons:numpy" },
+        { "name": "R", "icon": "simple-icons:r" }
       ]
     },
     {
-      "title": "Platforms & Publishing",
+      "title": "Automation & Productivity",
       "skills": [
-        { "name": "WordPress", "icon": "simple-icons:wordpress" },
-        { "name": "Drupal",    "icon": "simple-icons:drupal" },
-        { "name": "Hugo",      "icon": "simple-icons:hugo" },
-        { "name": "AWS",       "icon": "simple-icons:amazonaws" }
+        { "name": "Power Automate", "icon": "simple-icons:microsoftpowerautomate" },
+        { "name": "SharePoint", "icon": "simple-icons:microsoftsharepoint" },
+        { "name": "Microsoft 365", "icon": "simple-icons:microsoft" }
       ]
     },
     {
-      "title": "Dev & Workflow Tools",
+      "title": "Data & Analytical Methods",
       "skills": [
-        { "name": "Git",      "icon": "simple-icons:git" },
-        { "name": "GitHub",   "icon": "simple-icons:github" },
-        { "name": "Bash",     "icon": "simple-icons:gnubash" },
-        { "name": "Markdown", "icon": "simple-icons:markdown" }
+        { "name": "Statistics", "icon": "simple-icons:databricks" },
+        { "name": "Data Cleaning", "icon": "simple-icons:datacamp" },
+        { "name": "ETL", "icon": "simple-icons:apacheairflow" },
+        { "name": "Data Visualization", "icon": "simple-icons:chartdotjs" }
       ]
     },
     {
-      "title": "Data & Infrastructure",
+      "title": "Development & Collaboration",
       "skills": [
-        { "name": "SQLite",     "icon": "simple-icons:sqlite" },
-        { "name": "Nginx",      "icon": "simple-icons:nginx" },
-        { "name": "Docker",     "icon": "simple-icons:docker" },
-        { "name": "Prometheus", "icon": "simple-icons:prometheus" }
+        { "name": "Git", "icon": "simple-icons:git" },
+        { "name": "GitHub", "icon": "simple-icons:github" },
+        { "name": "Jira", "icon": "simple-icons:jira" },
+        { "name": "Azure DevOps", "icon": "simple-icons:azuredevops" }
       ]
     }
   ]
