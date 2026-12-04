@@ -4,7 +4,7 @@ import personalData from '../data/personal.json';
 import menu from '../data/menu.json';
 import siteData from '../data/site.json';
 
-const { sections } = menu;
+const sections = menu.sections ?? [];
 
 // Build external navigation links dynamically.
 // Links without a corresponding value in personal.json are skipped.
