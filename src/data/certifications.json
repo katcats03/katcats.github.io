@@ -24,24 +24,6 @@
     "status": "In Progress",
     "type": "certification",
     "description": "Business-oriented training in Data Analytics, covering SQL, MySQL, Python, statistics, and Power BI, alongside technical English. Focused on developing practical analytical skills to address business needs, support data-driven decision-making, and solve real-world challenges.",
-    "credentialUrl": ""
-  },
-  {
-    "name": "3D Art for Real-Time Engines",
-    "issuer": "Unity Learn / Epic Games",
-    "date": "Target: Q3 2027",
-    "status": "In Progress",
-    "type": "in-progress",
-    "description": "Bridging offline rendering knowledge with real-time constraints — optimizing assets, baking maps, and building environments in Unreal Engine for interactive and immersive projects.",
-    "credentialUrl": ""
-  },
-  {
-    "name": "Creative Coding & Generative AI",
-    "issuer": "Domestika / Runway",
-    "date": "Target: 2028",
-    "status": "In Progress",
-    "type": "in-progress",
-    "description": "Exploring the intersection of code, generative models, and visual art — building interactive installations, AI-assisted design tools, and procedural media for web and physical spaces.",
-    "credentialUrl": ""
-  }
+      "credentialUrl": ""
+}
 ]
