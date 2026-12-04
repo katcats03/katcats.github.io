@@ -558,23 +558,6 @@ const external = siteData.navExternal
   .dm-wrapper {
     display: none;
   }
-  @media (min-width: 1024px) {
-    .dm-wrapper {
-      display: grid;
-      grid-template-rows: 1fr;
-      opacity: 1;
-      border-top: 1px solid var(--border);
-      transition:
-        grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 0.4s ease,
-        border-top-color 0.4s ease;
-    }
-    header.scrolled .dm-wrapper {
-      grid-template-rows: 0fr;
-      opacity: 0;
-      border-top-color: transparent;
-    }
-  }
 
   .desktop-mega {
     min-height: 0;
