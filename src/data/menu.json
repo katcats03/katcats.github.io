@@ -1,47 +1,35 @@
 
 {
-  "sections": [
+  "items": [
     {
-      "label": "About",
-      "shortLabel": "About",
-      "href": "#about",
-      "desc": "Professional background and career journey"
+      "key": "data-analytics",
+      "iconifyIcon": "lucide:chart-no-axes-combined",
+      "title": "Data Analytics",
+      "description": "Transforming raw data into meaningful insights through data exploration, statistical analysis, SQL queries, and Python. Turning complex information into clear, data-driven decisions."
     },
     {
-      "label": "Expertise",
-      "shortLabel": "Expertise",
-      "href": "#expertise",
-      "desc": "Data analytics and areas of focus"
+      "key": "business-intelligence",
+      "iconifyIcon": "lucide:chart-pie",
+      "title": "Business Intelligence",
+      "description": "Developing interactive dashboards and reports with Power BI, DAX, and Excel to monitor KPIs, identify trends, and translate business data into actionable insights."
     },
     {
-      "label": "Skills",
-      "shortLabel": "Skills",
-      "href": "#skills",
-      "desc": "Technical skills, tools, and technologies"
+      "key": "process-improvement",
+      "iconifyIcon": "lucide:workflow",
+      "title": "Process Improvement",
+      "description": "Analyzing operational workflows, identifying inefficiencies, and using data to optimize processes, reduce errors, improve performance, and support continuous improvement."
     },
     {
-      "label": "Projects",
-      "shortLabel": "Projects",
-      "href": "#projects",
-      "desc": "Data analytics projects and practical applications"
+      "key": "automation",
+      "iconifyIcon": "lucide:database",
+      "title": "Data & Process Automation",
+      "description": "Leveraging technology and analytical tools to streamline repetitive tasks, improve data management, and build more efficient and reliable workflows."
     },
     {
-      "label": "Experience",
-      "shortLabel": "Experience",
-      "href": "#experience",
-      "desc": "Professional experience and achievements"
-    },
-    {
-      "label": "Education",
-      "shortLabel": "Education",
-      "href": "#education",
-      "desc": "Academic background and certifications"
-    },
-    {
-      "label": "Contact",
-      "shortLabel": "Contact",
-      "href": "#contact",
-      "desc": "Professional opportunities and connections"
+      "key": "sustainability",
+      "iconifyIcon": "lucide:leaf",
+      "title": "Data for Sustainability",
+      "description": "Exploring how data analytics can support environmental insights, resource efficiency, sustainability indicators, and more informed decisions for a positive impact."
     }
   ]
 }

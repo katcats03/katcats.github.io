@@ -1,11 +1,10 @@
+
 ---
 import expertiseFile from '../data/expertise.json';
-import { icons } from '../lib/icons';
 
 type ExpertiseItem = {
   key: string;
-  icon?: string;
-  iconifyIcon?: string;
+  iconifyIcon: string;
   title: string;
   description: string;
 };
@@ -15,180 +14,268 @@ const expertiseData = expertiseFile.items as ExpertiseItem[];
 
 <section id="expertise" class="py-20" style="scroll-margin-top: 80px;">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section heading -->
     <div class="text-center mb-14 reveal">
-      <p class="text-sm font-semibold tracking-widest text-highlight uppercase mb-3">What I do</p>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold section-title">Expertise</h2>
+      <p class="expertise-eyebrow">Capabilities & Approach</p>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold section-title">
+        Expertise
+      </h2>
+      <p class="expertise-intro">
+        Combining analytical thinking, technology and process improvement
+        to turn information into meaningful impact.
+      </p>
     </div>
 
+    <!-- Expertise cards -->
     <div class="expertise-grid max-w-6xl mx-auto">
       {
         expertiseData.map((item, i) => (
-          <article class="expertise-card reveal" style={`transition-delay:${i * 0.08}s`}>
-            <div class="expertise-icon-wrap" aria-hidden="true">
-              {item.iconifyIcon ? (
-                <iconify-icon icon={item.iconifyIcon} width="32" height="32" />
-              ) : (
-                <svg class="expertise-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" set:html={icons[item.icon ?? ''] ?? icons.sparkles} />
-              )}
-            </div>
-            <div class="expertise-copy">
+          <article
+            class="expertise-card reveal"
+            style={`transition-delay: ${i * 0.08}s`}
+          >
+            <div class="expertise-card-header">
+              <div class="expertise-icon-wrap" aria-hidden="true">
+                <iconify-icon
+                  icon={item.iconifyIcon}
+                  width="27"
+                  height="27"
+                />
+              </div>
 
+              <span class="expertise-number">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+            </div>
+
+            <div class="expertise-copy">
               <h3>{item.title}</h3>
               <p>{item.description}</p>
             </div>
+
+            <div class="expertise-card-accent"></div>
           </article>
         ))
       }
     </div>
+
   </div>
 </section>
 
 <script>
-  document.querySelectorAll('#expertise .reveal').forEach((el) => {
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('visible');
-          io.disconnect();
-        }
+  const expertiseSection = document.querySelector('#expertise');
+
+  if (expertiseSection && 'IntersectionObserver' in window) {
+    const revealElements = expertiseSection.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
       },
-      { threshold: 0.1 }
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -30px 0px',
+      }
     );
-    io.observe(el);
-  });
+
+    revealElements.forEach((element) => observer.observe(element));
+  } else {
+    expertiseSection?.querySelectorAll('.reveal').forEach((element) => {
+      element.classList.add('visible');
+    });
+  }
 </script>
 
 <style>
+  /* Section heading */
+  .expertise-eyebrow {
+    color: var(--color-highlight, #B5A58A);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+  }
+
+  .expertise-intro {
+    max-width: 620px;
+    margin: 1.1rem auto 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  /* Grid */
   .expertise-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 1.2rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .expertise-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  .expertise-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(47, 93, 80;
-    border-radius: 1rem;
-    background:
-      linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(2, 6, 23, 0.68)),
-      var(--bg-card);
-    transition:
-      transform 0.32s ease,
-      border-color 0.32s ease,
-      box-shadow 0.32s ease;
+  @media (min-width: 1024px) {
+    .expertise-grid {
+      gap: 1.4rem;
+    }
   }
 
-  .expertise-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(circle at 18% 10%, rgba(56, 189, 248, 0.16), transparent 34%),
-      radial-gradient(circle at 88% 18%, rgba(52, 211, 153, 0.12), transparent 30%);
-    opacity: 0;
-    transition: opacity 0.32s ease;
-    pointer-events: none;
+  /* Cards */
+  .expertise-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 245px;
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid rgba(107, 143, 113, 0.2);
+    border-radius: 0.9rem;
+    background: var(--bg-card);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
   .expertise-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(47, 93, 80, 0.48);
-    box-shadow: 0 20px 54px rgba(2, 6, 23, 0.34);
+    transform: translateY(-4px);
+    border-color: rgba(107, 143, 113, 0.55);
+    box-shadow: 0 14px 35px rgba(47, 93, 80, 0.09);
   }
 
-  .expertise-card:hover::before {
-    opacity: 1;
+  /* Card header */
+  .expertise-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
   }
 
+  /* Professional icons */
   .expertise-icon-wrap {
-    position: relative;
-    z-index: 1;
     display: grid;
     place-items: center;
-    width: 4rem;
-    height: 4rem;
-    margin: 1.25rem 1.25rem 0;
-    border: 1px solid rgba(56, 189, 248, 0.2);
-    border-radius: 1rem;
-    background:
-      linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.08)),
-      rgba(15, 23, 42, 0.78);
-    color: #7dd3fc;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    width: 3.35rem;
+    height: 3.35rem;
+    border: 1px solid rgba(107, 143, 113, 0.22);
+    border-radius: 0.8rem;
+    background: rgba(107, 143, 113, 0.09);
+    color: var(--accent, #6B8F71);
     transition:
-      transform 0.32s ease,
-      color 0.32s ease,
-      border-color 0.32s ease;
+      background 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  .expertise-icon-wrap iconify-icon {
+    display: block;
   }
 
   .expertise-card:hover .expertise-icon-wrap {
-    transform: translateY(-3px) rotate(-4deg);
-    border-color: rgba(52, 211, 153, 0.38);
-    color: #a7f3d0;
+    background: #2F5D50;
+    color: #F5F3EA;
+    transform: translateY(-2px);
   }
 
-  .expertise-icon {
-    width: 2rem;
-    height: 2rem;
+  /* Card numbering */
+  .expertise-number {
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    opacity: 0.65;
   }
 
+  /* Text */
   .expertise-copy {
-    position: relative;
-    z-index: 1;
-    padding: 1.25rem;
-  }
-
-  .expertise-index {
-    display: inline-flex;
-    margin-bottom: 0.65rem;
-    color: #38bdf8;
-    font-size: 0.68rem;
-    font-weight: 900;
-    letter-spacing: 0.18em;
+    flex: 1;
   }
 
   .expertise-copy h3 {
     margin: 0;
     color: var(--text);
-    font-size: 1.08rem;
-    font-weight: 800;
-    line-height: 1.25;
+    font-size: 1.12rem;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
   }
 
   .expertise-copy p {
-    margin: 0.65rem 0 0;
+    margin: 0.75rem 0 0;
     color: var(--text-muted);
     font-size: 0.88rem;
-    line-height: 1.65;
+    line-height: 1.75;
   }
 
+  /* Subtle bottom accent */
+  .expertise-card-accent {
+    position: absolute;
+    bottom: 0;
+    left: 1.5rem;
+    width: 2.5rem;
+    height: 2px;
+    background: #6B8F71;
+    opacity: 0.65;
+    transition:
+      width 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  .expertise-card:hover .expertise-card-accent {
+    width: calc(100% - 3rem);
+    opacity: 1;
+  }
+
+  /* Light theme */
   :global([data-theme='light']) .expertise-card {
     background: var(--bg-card);
-    border-color: rgba(47, 93, 80, 0.14);
+    border-color: rgba(47, 93, 80, 0.15);
+    box-shadow: 0 3px 15px rgba(47, 93, 80, 0.025);
   }
+
   :global([data-theme='light']) .expertise-card:hover {
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    border-color: rgba(47, 93, 80, 0.38);
+    box-shadow: 0 14px 35px rgba(47, 93, 80, 0.09);
   }
+
   :global([data-theme='light']) .expertise-icon-wrap {
-    background:
-      linear-gradient(135deg, rgba(47, 93, 80, 0.1), rgba(52, 211, 153, 0.06)),
-      rgba(241, 245, 249, 0.9);
-    border-color: rgba(47, 93, 80, 0.2);
-    color: var(--accent);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    background: rgba(107, 143, 113, 0.1);
+    color: #2F5D50;
   }
-  :global([data-theme='light']) .expertise-card:hover .expertise-icon-wrap {
-    color: #059669;
-    border-color: rgba(16, 185, 129, 0.38);
+
+  /* Responsive */
+  @media (max-width: 639px) {
+    .expertise-card {
+      min-height: auto;
+      padding: 1.3rem;
+    }
+
+    .expertise-card-header {
+      margin-bottom: 1.2rem;
+    }
+
+    .expertise-intro {
+      font-size: 0.88rem;
+      padding: 0 0.5rem;
+    }
   }
-  :global([data-theme='light']) .expertise-index {
-    color: var(--accent);
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .expertise-card,
+    .expertise-icon-wrap,
+    .expertise-card-accent {
+      transition: none !important;
+    }
   }
 </style>
