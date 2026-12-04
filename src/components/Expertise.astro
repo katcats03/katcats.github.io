@@ -278,3 +278,10 @@ const expertiseData = expertiseFile.items ?? [];
     }
   }
 </style>
+const expertiseData = expertiseFile.items;
+
+if (!Array.isArray(expertiseData)) {
+  throw new Error(
+    'Expertise: expertise.json no contiene un array válido en items'
+  );
+}
