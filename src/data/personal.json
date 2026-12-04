@@ -10,5 +10,7 @@
   "Location": "San José, Costa Rica",
   "Education": "Data Analytics Programs · Electronic Engineering Studies",
   "heroRole": "Data Analyst|Business Intelligence|Process Improvement & Automation|Sustainability",
-  "bio": "Transforming data into actionable insights through analytics, process improvement, automation, and sustainability."
+  "bio": "Transforming data into actionable insights through analytics, process improvement, automation, and sustainability.",
+  "photo": "/images/personal/profile.jpg",
+  "photoAlt": "Professional portrait"
 }
