@@ -1,16 +1,28 @@
 {
   "name": "Daneyda Pérez Sevilla",
   "addressLocality": "San José, Costa Rica",
+
   "title": "Data Analytics & BI Professional",
+
   "email": "daneyda0397@gmail.com",
   "phone": "+50686394032",
+
   "linkedin": "https://www.linkedin.com/in/daneyda-perez-sevilla-495049163/",
   "github": "https://github.com/katcats03",
-  "yearsExperience": "3+ Years in Financial Operations & Process Improvement",
+
+  "yearsExperience": "5+ Years in Financial Operations, Analytics & Continuous Improvement",
+
   "Location": "San José, Costa Rica",
-  "Education": "Data Analytics Programs · Electronic Engineering Studies",
-  "heroRole": "Data Analyst|Business Intelligence|Process Improvement & Automation|Sustainability",
+
+  "Education": "Industrial Engineering · Data Analytics Programs · Electronic Engineering Studies",
+
+  "heroRole": "Data Analyst | Business Intelligence | Process Improvement | Automation | Sustainability",
+
   "bio": "Transforming data into actionable insights through analytics, process improvement, automation, and sustainability.",
+
   "photo": "/images/personal/profile.jpg",
-  "photoAlt": "Professional portrait"
+
+  "photoAlt": "Professional portrait",
+
+  "aboutLong": "Data-driven professional with experience in financial operations, business intelligence, process improvement and sustainability initiatives. Experienced in KPI tracking, reporting, automation and data visualization to support informed decision-making and operational excellence. As a volunteer member of BAC's Environmental Managers team, contributed to sustainability reporting, environmental awareness programs, and initiatives focused on energy, water consumption and waste management."
 }
