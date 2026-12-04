@@ -1,14 +1,7 @@
 ---
 import expertiseFile from '../data/expertise.json';
 
-type ExpertiseItem = {
-  key: string;
-  icon: string;
-  title: string;
-  description: string;
-};
-
-const expertiseData = expertiseFile.items ?? [];
+const expertiseData = expertiseFile.items;
 ---
 
 <section id="expertise" class="py-20" style="scroll-margin-top: 80px;">
@@ -17,9 +10,11 @@ const expertiseData = expertiseFile.items ?? [];
     <!-- Section heading -->
     <div class="text-center mb-14 reveal">
       <p class="expertise-eyebrow">Capabilities & Approach</p>
+
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold section-title">
         Expertise
       </h2>
+
       <p class="expertise-intro">
         Combining analytical thinking, technology and process improvement
         to turn information into meaningful impact.
@@ -28,35 +23,33 @@ const expertiseData = expertiseFile.items ?? [];
 
     <!-- Expertise cards -->
     <div class="expertise-grid max-w-6xl mx-auto">
-      {
-        expertiseData.map((item, i) => (
-          <article
-            class="expertise-card reveal"
-            style={`transition-delay: ${i * 0.08}s`}
-          >
-            <div class="expertise-card-header">
-              <div class="expertise-icon-wrap" aria-hidden="true">
-                <iconify-icon
-                  icon={item.icon}
-                  width="27"
-                  height="27"
-                />
-              </div>
-
-              <span class="expertise-number">
-                {String(i + 1).padStart(2, '0')}
-              </span>
+      {expertiseData.map((item, i) => (
+        <article
+          class="expertise-card reveal"
+          style={`transition-delay: ${i * 0.08}s`}
+        >
+          <div class="expertise-card-header">
+            <div class="expertise-icon-wrap" aria-hidden="true">
+              <iconify-icon
+                icon={item.icon}
+                width="27"
+                height="27"
+              />
             </div>
 
-            <div class="expertise-copy">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </div>
+            <span class="expertise-number">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+          </div>
 
-            <div class="expertise-card-accent"></div>
-          </article>
-        ))
-      }
+          <div class="expertise-copy">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+
+          <div class="expertise-card-accent"></div>
+        </article>
+      ))}
     </div>
 
   </div>
@@ -92,7 +85,6 @@ const expertiseData = expertiseFile.items ?? [];
 </script>
 
 <style>
-  /* Section heading */
   .expertise-eyebrow {
     color: var(--color-highlight, #B5A58A);
     font-size: 0.72rem;
@@ -110,7 +102,6 @@ const expertiseData = expertiseFile.items ?? [];
     line-height: 1.75;
   }
 
-  /* Grid */
   .expertise-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -129,7 +120,6 @@ const expertiseData = expertiseFile.items ?? [];
     }
   }
 
-  /* Cards */
   .expertise-card {
     position: relative;
     display: flex;
@@ -152,7 +142,6 @@ const expertiseData = expertiseFile.items ?? [];
     box-shadow: 0 14px 35px rgba(47, 93, 80, 0.09);
   }
 
-  /* Card header */
   .expertise-card-header {
     display: flex;
     align-items: center;
@@ -160,7 +149,6 @@ const expertiseData = expertiseFile.items ?? [];
     margin-bottom: 1.5rem;
   }
 
-  /* Professional icons */
   .expertise-icon-wrap {
     display: grid;
     place-items: center;
@@ -186,7 +174,6 @@ const expertiseData = expertiseFile.items ?? [];
     transform: translateY(-2px);
   }
 
-  /* Card numbering */
   .expertise-number {
     color: var(--text-dim);
     font-size: 0.72rem;
@@ -195,7 +182,6 @@ const expertiseData = expertiseFile.items ?? [];
     opacity: 0.65;
   }
 
-  /* Text */
   .expertise-copy {
     flex: 1;
   }
@@ -216,7 +202,6 @@ const expertiseData = expertiseFile.items ?? [];
     line-height: 1.75;
   }
 
-  /* Subtle bottom accent */
   .expertise-card-accent {
     position: absolute;
     bottom: 0;
@@ -235,7 +220,6 @@ const expertiseData = expertiseFile.items ?? [];
     opacity: 1;
   }
 
-  /* Light theme */
   :global([data-theme='light']) .expertise-card {
     background: var(--bg-card);
     border-color: rgba(47, 93, 80, 0.15);
@@ -252,7 +236,6 @@ const expertiseData = expertiseFile.items ?? [];
     color: #2F5D50;
   }
 
-  /* Responsive */
   @media (max-width: 639px) {
     .expertise-card {
       min-height: auto;
@@ -269,7 +252,6 @@ const expertiseData = expertiseFile.items ?? [];
     }
   }
 
-  /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     .expertise-card,
     .expertise-icon-wrap,
@@ -278,10 +260,3 @@ const expertiseData = expertiseFile.items ?? [];
     }
   }
 </style>
-const expertiseData = expertiseFile.items;
-
-if (!Array.isArray(expertiseData)) {
-  throw new Error(
-    'Expertise: expertise.json no contiene un array válido en items'
-  );
-}
