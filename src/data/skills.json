@@ -32,7 +32,7 @@
     {
       "title": "Automation & Productivity",
       "skills": [
-        { "name": "Power Automate","icon": "simple-icons:powerautomate"}
+        { "name": "Power Automate","icon": "simple-icons:powerautomate"},
         { "name": "SharePoint", "icon": "simple-icons:microsoftsharepoint" },
         { "name": "Microsoft 365", "icon": "simple-icons:microsoft" }
       ]
