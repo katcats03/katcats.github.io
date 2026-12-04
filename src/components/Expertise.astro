@@ -9,7 +9,7 @@ type ExpertiseItem = {
   description: string;
 };
 
-const expertiseData = expertiseFile.items as ExpertiseItem[];
+const expertiseData = expertiseFile.items ?? [];
 ---
 
 <section id="expertise" class="py-20" style="scroll-margin-top: 80px;">
