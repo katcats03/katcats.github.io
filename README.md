@@ -403,7 +403,7 @@ The `serviceSites` array in `site.json` controls the two showcase cards in the S
 "serviceSites": [
   {
     "badge": "Client Work",
-    "badgeColor": "#6366f1",
+    "badgeColor": "#2F5D50",
     "name": "YourStudio.co",
     "url": "https://yourstudio.co",
     "description": "Full-service creative from concept through delivery.",

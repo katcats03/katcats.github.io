@@ -5,7 +5,7 @@ import { withBase } from '../lib/assetPath';
 const categories = ['All', ...Array.from(new Set(portfolioData.map((p) => p.category)))];
 
 const categoryColors: Record<string, string> = {
-  Technology: '#6366f1',
+  Technology: '#619b8a',
   Legal: '#0ea5e9',
   Tourism: '#10b981',
   Municipalities: '#f59e0b',
@@ -61,7 +61,7 @@ const portfolioDataForClient = portfolioData.map((p) => ({
             class="portfolio-card"
             data-category={project.category}
             data-index={i}
-            style={`--color: ${categoryColors[project.category] ?? '#6366f1'}; --delay: ${i * 0.04}s`}
+            style={`--color: ${categoryColors[project.category] ?? '#619b8a'}; --delay: ${i * 0.04}s`}
             role="button"
             tabindex="0"
             aria-label={`View ${project.title} screenshots`}
@@ -260,8 +260,8 @@ const portfolioDataForClient = portfolioData.map((p) => ({
     outline-offset: 2px;
   }
   .pf-filter-btn.active {
-    color: #fff;
-    background: #6366f1;
+    color: #fff;#619b8a
+    background: ;
     border-color: transparent;
   }
 
@@ -310,7 +310,7 @@ const portfolioDataForClient = portfolioData.map((p) => ({
     display: none;
   }
   .portfolio-card:focus-visible {
-    outline: 2px solid var(--color, #6366f1);
+    outline: 2px solid var(--color, #619b8a);
     outline-offset: 2px;
   }
 
@@ -788,7 +788,7 @@ const portfolioDataForClient = portfolioData.map((p) => ({
     background: var(--text-muted);
   }
   .modal-dot.active {
-    background: #6366f1;
+    background: #619b8a;
     width: 18px;
     border-radius: 3px;
   }
@@ -1069,7 +1069,7 @@ const portfolioDataForClient = portfolioData.map((p) => ({
 
   function renderModal() {
     const p = projects[currentProject];
-    const color = categoryColors[p.category] ?? '#6366f1';
+    const color = categoryColors[p.category] ?? '#619b8a';
 
     modalBadge.textContent = p.category;
     modalBadge.style.background = color;
