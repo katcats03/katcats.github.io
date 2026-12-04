@@ -709,31 +709,6 @@ const external = siteData.navExternal
   }
 </style>
 
-<script>
-  const html = document.documentElement;
-  const checkbox = document.getElementById('theme-checkbox') as HTMLInputElement;
-
-  function applyTheme(theme: string) {
-    const metaTheme = document.getElementById('meta-theme-color') as HTMLMetaElement | null;
-    if (theme === 'light') {
-      html.setAttribute('data-theme', 'light');
-      checkbox.checked = true;
-      if (metaTheme) metaTheme.setAttribute('content', '#f8fafc');
-    } else {
-      html.removeAttribute('data-theme');
-      checkbox.checked = false;
-      if (metaTheme) metaTheme.setAttribute('content', '#020617');
-    }
-  }
-
-  const THEME_KEY = document.documentElement.dataset.themeKey || 'portfolio-theme';
-  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
-
-  checkbox.addEventListener('change', () => {
-    const next = checkbox.checked ? 'light' : 'dark';
-    localStorage.setItem(THEME_KEY, next);
-    applyTheme(next);
-  });
 
   const overlay = document.getElementById('overlay-menu')!;
   const openBtn = document.getElementById('menu-open-btn')!;
