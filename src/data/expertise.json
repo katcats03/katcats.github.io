@@ -1,26 +1,27 @@
+
 {
   "items": [
     {
       "key": "data-analytics",
-      "icon": "chart-no-axes-combined",
+      "icon": "lucide:chart-no-axes-combined",
       "title": "Data Analytics",
       "description": "Transforming raw data into meaningful insights through data exploration, statistical analysis, SQL queries, and Python. Turning complex information into clear, data-driven decisions."
     },
     {
       "key": "business-intelligence",
-      "icon": "chart-pie",
+      "icon": "lucide:chart-pie",
       "title": "Business Intelligence",
       "description": "Developing interactive dashboards and reports with Power BI, DAX, and Excel to monitor KPIs, identify trends, and translate business data into actionable insights."
     },
     {
       "key": "process-improvement",
-      "icon": "workflow",
+      "icon": "lucide:workflow",
       "title": "Process Improvement",
       "description": "Analyzing operational workflows, identifying inefficiencies, and using data to optimize processes, reduce errors, improve performance, and support continuous improvement."
     },
     {
       "key": "automation",
-      "icon": "workflow",
+      "icon": "lucide:workflow",
       "title": "Data & Process Automation",
       "description": "Leveraging technology and analytical tools to streamline repetitive tasks, improve data management, and build more efficient and reliable workflows."
     }
