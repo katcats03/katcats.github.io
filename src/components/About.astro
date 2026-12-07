@@ -5,7 +5,7 @@ import personalData from '../data/personal.json';
 <section
   id="about"
   class="py-24"
-  style="scroll-margin-top: 80px; background-color: rgba(23, 107, 82, 0.04);"
+  style="scroll-margin-top: 80px; background-color: rgba(36, 87, 71, 0.04);"
 >
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
@@ -13,17 +13,11 @@ import personalData from '../data/personal.json';
       <!-- TITULO -->
       <div class="text-center mb-12 reveal">
 
-        <p
-          class="text-sm font-semibold tracking-widest uppercase mb-3"
-          style="color: #B8863B;"
-        >
+        <p class="about-eyebrow">
           Get to know me
         </p>
 
-        <h2
-          class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-0"
-          style="color: #176B52;"
-        >
+        <h2 class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold mb-0">
           About Me
         </h2>
 
@@ -36,10 +30,7 @@ import personalData from '../data/personal.json';
       >
 
         <!-- DESCRIPCION -->
-        <p
-          class="text-lg leading-relaxed"
-          style="color: #405548;"
-        >
+        <p class="about-description text-lg leading-relaxed">
           {personalData.aboutLong}
         </p>
 
@@ -142,7 +133,6 @@ import personalData from '../data/personal.json';
 
             <div>
               <h3 class="about-label">Experience</h3>
-
               <p class="about-value">
                 {personalData.yearsExperience}
               </p>
@@ -180,7 +170,6 @@ import personalData from '../data/personal.json';
           <!-- VOLUNTEER -->
           {
             personalData.volunteer && (
-
               <div class="flex items-start gap-4">
 
                 <div class="about-icon">
@@ -206,14 +195,12 @@ import personalData from '../data/personal.json';
                 </div>
 
               </div>
-
             )
           }
 
           <!-- PORTFOLIO -->
           {
             personalData.portfolioUrl && (
-
               <div class="flex items-start gap-4">
 
                 <div class="about-icon">
@@ -240,7 +227,7 @@ import personalData from '../data/personal.json';
                     href={personalData.portfolioUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="about-value hover:underline"
+                    class="about-value portfolio-link"
                   >
                     {personalData.portfolioUrl.replace(/^https?:\/\//, '')}
                   </a>
@@ -248,7 +235,6 @@ import personalData from '../data/personal.json';
                 </div>
 
               </div>
-
             )
           }
 
@@ -261,31 +247,56 @@ import personalData from '../data/personal.json';
 </section>
 
 <style>
-  /* TITULOS DE INFORMACION */
+  /* SUBTITULO DECORATIVO */
+  #about .about-eyebrow {
+    color: #B5A58A;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
 
+  /* DESCRIPCION PRINCIPAL */
+  #about .about-description {
+    color: var(--text);
+  }
+
+  /* TITULOS DE INFORMACION */
   #about .about-label {
-    color: #245747;
+    color: var(--accent);
     font-weight: 700;
     margin-bottom: 0.25rem;
   }
 
   /* TEXTOS DESCRIPTIVOS */
-
   #about .about-value {
-    color: #475569;
+    color: var(--text-muted);
     font-size: 0.875rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
 
-  /* ICONOS */
+  /* ENLACE DEL PORTAFOLIO */
+  #about .portfolio-link {
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
 
+  #about .portfolio-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ICONOS */
   #about .about-icon {
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 0.5rem;
-    background-color: #E3EFE8;
-    color: #176B52;
+    border-radius: 0.625rem;
+
+    background-color: rgba(107, 143, 113, 0.14);
+    color: var(--accent);
 
     display: flex;
     align-items: center;
@@ -296,7 +307,6 @@ import personalData from '../data/personal.json';
   }
 
   /* ETIQUETAS DE HABILIDADES */
-
   #about .about-tag {
     display: inline-flex;
     align-items: center;
@@ -304,12 +314,23 @@ import personalData from '../data/personal.json';
     padding: 0.5rem 1rem;
     border-radius: 999px;
 
-    background-color: #E3EFE8;
-    color: #176B52;
+    background-color: rgba(107, 143, 113, 0.12);
+    color: var(--accent);
 
     font-size: 0.875rem;
     font-weight: 600;
-    border: 1px solid #C7D9CE;
+    border: 1px solid var(--accent-soft);
+
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  #about .about-tag:hover {
+    background-color: rgba(107, 143, 113, 0.20);
+    border-color: var(--accent-light);
+    transform: translateY(-2px);
   }
 </style>
 
@@ -332,3 +353,4 @@ import personalData from '../data/personal.json';
 
   });
 </script>
+```
