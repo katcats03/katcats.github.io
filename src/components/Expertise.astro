@@ -1,4 +1,4 @@
-
+```astro
 ---
 import expertiseFile from '../data/expertise.json';
 
@@ -8,8 +8,12 @@ const expertiseData = expertiseFile.items ?? [];
 <section id="expertise" class="py-20" style="scroll-margin-top: 80px;">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 
+    <!-- ENCABEZADO -->
     <div class="text-center mb-14 reveal">
-      <p class="expertise-eyebrow">CAPABILITIES & APPROACH</p>
+
+      <p class="expertise-eyebrow">
+        CAPABILITIES & APPROACH
+      </p>
 
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold section-title">
         Expertise
@@ -19,15 +23,20 @@ const expertiseData = expertiseFile.items ?? [];
         Combining analytical thinking, technology and process improvement
         to turn information into meaningful impact.
       </p>
+
     </div>
 
+    <!-- TARJETAS -->
     <div class="expertise-grid max-w-6xl mx-auto">
+
       {expertiseData.map((item, i) => (
         <article
           class="expertise-card reveal"
           style={`transition-delay: ${i * 0.08}s`}
         >
+
           <div class="expertise-card-header">
+
             <div class="expertise-icon-wrap" aria-hidden="true">
               <iconify-icon
                 icon={item.icon}
@@ -39,16 +48,22 @@ const expertiseData = expertiseFile.items ?? [];
             <span class="expertise-number">
               {String(i + 1).padStart(2, '0')}
             </span>
+
           </div>
 
           <div class="expertise-copy">
+
             <h3>{item.title}</h3>
+
             <p>{item.description}</p>
+
           </div>
 
           <div class="expertise-card-accent"></div>
+
         </article>
       ))}
+
     </div>
 
   </div>
@@ -58,16 +73,21 @@ const expertiseData = expertiseFile.items ?? [];
   const expertiseSection = document.querySelector('#expertise');
 
   if (expertiseSection && 'IntersectionObserver' in window) {
+
     const revealElements = expertiseSection.querySelectorAll('.reveal');
 
     const observer = new IntersectionObserver(
       (entries) => {
+
         entries.forEach((entry) => {
+
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
             observer.unobserve(entry.target);
           }
+
         });
+
       },
       {
         threshold: 0.12,
@@ -76,16 +96,21 @@ const expertiseData = expertiseFile.items ?? [];
     );
 
     revealElements.forEach((element) => observer.observe(element));
+
   } else {
+
     expertiseSection?.querySelectorAll('.reveal').forEach((element) => {
       element.classList.add('visible');
     });
+
   }
 </script>
 
 <style>
+
+  /* SUBTITULO */
   .expertise-eyebrow {
-    color: var(--color-highlight, #B5A58A);
+    color: #B5A58A;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.2em;
@@ -93,6 +118,7 @@ const expertiseData = expertiseFile.items ?? [];
     margin-bottom: 0.85rem;
   }
 
+  /* TEXTO INTRODUCTORIO */
   .expertise-intro {
     max-width: 620px;
     margin: 1.1rem auto 0;
@@ -101,6 +127,7 @@ const expertiseData = expertiseFile.items ?? [];
     line-height: 1.75;
   }
 
+  /* DISTRIBUCION DE TARJETAS */
   .expertise-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -119,6 +146,7 @@ const expertiseData = expertiseFile.items ?? [];
     }
   }
 
+  /* TARJETAS */
   .expertise-card {
     position: relative;
     display: flex;
@@ -126,7 +154,7 @@ const expertiseData = expertiseFile.items ?? [];
     min-height: 245px;
     overflow: hidden;
     padding: 1.7rem;
-    border: 1px solid rgba(181, 165, 138, 0.25);
+    border: 1px solid #E5DDCE;
     border-radius: 1rem;
     background: var(--bg-card);
     transition:
@@ -137,10 +165,11 @@ const expertiseData = expertiseFile.items ?? [];
 
   .expertise-card:hover {
     transform: translateY(-5px);
-    border-color: #B5A58A;
-    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
+    border-color: #AFC4B2;
+    box-shadow: 0 16px 35px rgba(36, 87, 71, 0.08);
   }
 
+  /* ENCABEZADO DE TARJETA */
   .expertise-card-header {
     display: flex;
     align-items: center;
@@ -148,6 +177,7 @@ const expertiseData = expertiseFile.items ?? [];
     margin-bottom: 1.7rem;
   }
 
+  /* ICONOS */
   .expertise-icon-wrap {
     display: flex;
     align-items: center;
@@ -157,7 +187,7 @@ const expertiseData = expertiseFile.items ?? [];
     border: none;
     border-radius: 0;
     background: transparent;
-    color: #B5A58A;
+    color: #245747;
     transition:
       color 0.3s ease,
       transform 0.3s ease;
@@ -169,30 +199,36 @@ const expertiseData = expertiseFile.items ?? [];
   }
 
   .expertise-card:hover .expertise-icon-wrap {
-    background: transparent;
     color: #6B8F71;
     transform: translateY(-3px);
   }
 
+  /* NUMERACION */
   .expertise-number {
-    color: var(--text-dim);
+    color: #9A9B8E;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    opacity: 0.65;
+    opacity: 0.75;
   }
 
+  /* CONTENIDO */
   .expertise-copy {
     flex: 1;
   }
 
   .expertise-copy h3 {
     margin: 0;
-    color: var(--text);
+    color: #245747;
     font-size: 1.12rem;
     font-weight: 750;
     line-height: 1.4;
     letter-spacing: -0.025em;
+    transition: color 0.3s ease;
+  }
+
+  .expertise-card:hover .expertise-copy h3 {
+    color: #1D483A;
   }
 
   .expertise-copy p {
@@ -202,6 +238,7 @@ const expertiseData = expertiseFile.items ?? [];
     line-height: 1.75;
   }
 
+  /* LINEA DECORATIVA */
   .expertise-card-accent {
     position: absolute;
     bottom: 0;
@@ -209,10 +246,11 @@ const expertiseData = expertiseFile.items ?? [];
     width: 2.5rem;
     height: 2px;
     background: #B5A58A;
-    opacity: 0.8;
+    opacity: 0.7;
     transition:
       width 0.3s ease,
-      opacity 0.3s ease;
+      opacity 0.3s ease,
+      background-color 0.3s ease;
   }
 
   .expertise-card:hover .expertise-card-accent {
@@ -221,23 +259,9 @@ const expertiseData = expertiseFile.items ?? [];
     opacity: 1;
   }
 
-  :global([data-theme='light']) .expertise-card {
-    background: var(--bg-card);
-    border-color: rgba(47, 93, 80, 0.16);
-    box-shadow: 0 3px 15px rgba(47, 93, 80, 0.025);
-  }
-
-  :global([data-theme='light']) .expertise-card:hover {
-    border-color: rgba(47, 93, 80, 0.4);
-    box-shadow: 0 14px 35px rgba(47, 93, 80, 0.09);
-  }
-
-  :global([data-theme='light']) .expertise-icon-wrap {
-    background: transparent;
-    color: #927E5E;
-  }
-
+  /* MOVIL */
   @media (max-width: 639px) {
+
     .expertise-card {
       min-height: auto;
       padding: 1.3rem;
@@ -251,13 +275,19 @@ const expertiseData = expertiseFile.items ?? [];
       font-size: 0.88rem;
       padding: 0 0.5rem;
     }
+
   }
 
+  /* ACCESIBILIDAD */
   @media (prefers-reduced-motion: reduce) {
+
     .expertise-card,
     .expertise-icon-wrap,
     .expertise-card-accent {
       transition: none !important;
     }
+
   }
+
 </style>
+```
