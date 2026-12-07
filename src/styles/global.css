@@ -157,19 +157,14 @@
     animation: gradient-shift 5s linear infinite;
   }
 
-  /* Section titles */
-  .section-title {
-    background: linear-gradient(
-      135deg,
-      #354638 0%,
-      #526B52 100%
-    );
+  
+/* Section titles */
+.section-title {
+  color: #D8C7A5;
+  background: none;
+  -webkit-text-fill-color: #D8C7A5;
+}
 
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
 
   .text-highlight {
     color: #927E5E;
