@@ -31,6 +31,50 @@
       "title": "Data for Sustainability",
       "description": "Exploring how data analytics can support environmental insights, resource efficiency, sustainability indicators, and more informed decisions for a positive impact."
     }
+    ],
+  "sections": [
+    {
+      "label": "Home",
+      "shortLabel": "Home",
+      "href": "#home",
+      "desc": "Back to the beginning"
+    },
+    {
+      "label": "About Me",
+      "shortLabel": "About",
+      "href": "#about",
+      "desc": "Learn more about my professional background"
+    },
+    {
+      "label": "Skills",
+      "shortLabel": "Skills",
+      "href": "#skills",
+      "desc": "Explore my technical and analytical skills"
+    },
+    {
+      "label": "Projects",
+      "shortLabel": "Projects",
+      "href": "#projects",
+      "desc": "Discover my data analytics projects"
+    },
+    {
+      "label": "Experience",
+      "shortLabel": "Experience",
+      "href": "#experience",
+      "desc": "Explore my professional experience"
+    },
+    {
+      "label": "Certifications",
+      "shortLabel": "Certifications",
+      "href": "#certifications",
+      "desc": "View my education and certifications"
+    },
+    {
+      "label": "Contact",
+      "shortLabel": "Contact",
+      "href": "#contact",
+      "desc": "Let's connect"
+    }
   ]
 }
 
