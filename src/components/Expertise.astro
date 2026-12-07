@@ -1,3 +1,4 @@
+
 ---
 import expertiseFile from '../data/expertise.json';
 
@@ -7,9 +8,8 @@ const expertiseData = expertiseFile.items ?? [];
 <section id="expertise" class="py-20" style="scroll-margin-top: 80px;">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- Section heading -->
     <div class="text-center mb-14 reveal">
-      <p class="expertise-eyebrow">Capabilities & Approach</p>
+      <p class="expertise-eyebrow">CAPABILITIES & APPROACH</p>
 
       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold section-title">
         Expertise
@@ -21,7 +21,6 @@ const expertiseData = expertiseFile.items ?? [];
       </p>
     </div>
 
-    <!-- Expertise cards -->
     <div class="expertise-grid max-w-6xl mx-auto">
       {expertiseData.map((item, i) => (
         <article
@@ -32,8 +31,8 @@ const expertiseData = expertiseFile.items ?? [];
             <div class="expertise-icon-wrap" aria-hidden="true">
               <iconify-icon
                 icon={item.icon}
-                width="27"
-                height="27"
+                width="42"
+                height="42"
               />
             </div>
 
@@ -89,7 +88,7 @@ const expertiseData = expertiseFile.items ?? [];
     color: var(--color-highlight, #B5A58A);
     font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     margin-bottom: 0.85rem;
   }
@@ -126,9 +125,9 @@ const expertiseData = expertiseFile.items ?? [];
     flex-direction: column;
     min-height: 245px;
     overflow: hidden;
-    padding: 1.5rem;
-    border: 1px solid rgba(107, 143, 113, 0.2);
-    border-radius: 0.9rem;
+    padding: 1.7rem;
+    border: 1px solid rgba(181, 165, 138, 0.25);
+    border-radius: 1rem;
     background: var(--bg-card);
     transition:
       transform 0.3s ease,
@@ -137,41 +136,42 @@ const expertiseData = expertiseFile.items ?? [];
   }
 
   .expertise-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(107, 143, 113, 0.55);
-    box-shadow: 0 14px 35px rgba(47, 93, 80, 0.09);
+    transform: translateY(-5px);
+    border-color: #B5A58A;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.08);
   }
 
   .expertise-card-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.7rem;
   }
 
   .expertise-icon-wrap {
-    display: grid;
-    place-items: center;
-    width: 3.35rem;
-    height: 3.35rem;
-    border: 1px solid rgba(107, 143, 113, 0.22);
-    border-radius: 0.8rem;
-    background: rgba(107, 143, 113, 0.09);
-    color: var(--accent, #6B8F71);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #B5A58A;
     transition:
-      background 0.3s ease,
       color 0.3s ease,
       transform 0.3s ease;
   }
 
   .expertise-icon-wrap iconify-icon {
     display: block;
+    font-size: 42px;
   }
 
   .expertise-card:hover .expertise-icon-wrap {
-    background: #2F5D50;
-    color: #F5F3EA;
-    transform: translateY(-2px);
+    background: transparent;
+    color: #6B8F71;
+    transform: translateY(-3px);
   }
 
   .expertise-number {
@@ -191,7 +191,7 @@ const expertiseData = expertiseFile.items ?? [];
     color: var(--text);
     font-size: 1.12rem;
     font-weight: 750;
-    line-height: 1.35;
+    line-height: 1.4;
     letter-spacing: -0.025em;
   }
 
@@ -205,35 +205,36 @@ const expertiseData = expertiseFile.items ?? [];
   .expertise-card-accent {
     position: absolute;
     bottom: 0;
-    left: 1.5rem;
+    left: 1.7rem;
     width: 2.5rem;
     height: 2px;
-    background: #6B8F71;
-    opacity: 0.65;
+    background: #B5A58A;
+    opacity: 0.8;
     transition:
       width 0.3s ease,
       opacity 0.3s ease;
   }
 
   .expertise-card:hover .expertise-card-accent {
-    width: calc(100% - 3rem);
+    width: calc(100% - 3.4rem);
+    background: #6B8F71;
     opacity: 1;
   }
 
   :global([data-theme='light']) .expertise-card {
     background: var(--bg-card);
-    border-color: rgba(47, 93, 80, 0.15);
+    border-color: rgba(47, 93, 80, 0.16);
     box-shadow: 0 3px 15px rgba(47, 93, 80, 0.025);
   }
 
   :global([data-theme='light']) .expertise-card:hover {
-    border-color: rgba(47, 93, 80, 0.38);
+    border-color: rgba(47, 93, 80, 0.4);
     box-shadow: 0 14px 35px rgba(47, 93, 80, 0.09);
   }
 
   :global([data-theme='light']) .expertise-icon-wrap {
-    background: rgba(107, 143, 113, 0.1);
-    color: #2F5D50;
+    background: transparent;
+    color: #927E5E;
   }
 
   @media (max-width: 639px) {
