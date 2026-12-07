@@ -1,10 +1,19 @@
-
 ---
 import personalData from '../data/personal.json';
 import siteData from '../data/site.json';
 import { getSocialLinks } from '../lib/socialLinks';
 
-const socialLinks = getSocialLinks(personalData as unknown as Record<string, string | string[]>);
+const socialLinks = getSocialLinks(
+  personalData as unknown as Record<string, string | string[]>
+);
+
+const emailUrl = personalData.email
+  ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalData.email)}`
+  : '';
+
+const phoneUrl = personalData.phone
+  ? `tel:${personalData.phone.replace(/[^\d+]/g, '')}`
+  : '';
 ---
 
 <section
@@ -14,112 +23,143 @@ const socialLinks = getSocialLinks(personalData as unknown as Record<string, str
 >
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto">
+
+      <!-- ENCABEZADO -->
       <div class="text-center mb-12 reveal">
-        <p class="text-sm font-semibold tracking-widest text-highlight uppercase mb-3">
+
+        <p class="contact-eyebrow">
           Contact me
         </p>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold section-title">Let's talk.</h2>
+
+        <h2 class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold">
+          Let's talk.
+        </h2>
+
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- INFORMACION DE CONTACTO -->
         <div class="space-y-4 reveal" style="transition-delay: 0.1s;">
-          {personalData.email && (
-            <a
-  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalData.email)}`}
-  target="_blank"
-  rel="noopener noreferrer"
-  class="card block"
->
-              <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-                  <svg
-                    class="w-5 h-5 text-accent"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 00-2-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                    ></path>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-white font-semibold text-sm">Email</h3>
-                  <span class="text-slate-400 text-sm hover:text-accent transition-colors">
-                    {personalData.email}
-                  </span>
-                </div>
-              </div>
-            </a>
-          )}
 
-          {personalData.phone && (
-            <a href={`tel:${personalData.phone}`} class="card block">
-              <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
-                  <svg
-                    class="w-5 h-5 text-accent"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="text-white font-semibold text-sm">Phone</h3>
-                  <span class="text-slate-400 text-sm hover:text-accent transition-colors">
-                    {personalData.phone}
-                  </span>
-                </div>
-              </div>
-            </a>
-          )}
-
-          <div class="card">
-            <div class="flex items-center gap-4">
-              <div
-                class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0"
+          <!-- EMAIL -->
+          {
+            personalData.email && (
+              <a
+                href={emailUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card block contact-card"
               >
+                <div class="flex items-center gap-4">
+
+                  <div class="contact-icon">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                  </div>
+
+                  <div class="min-w-0">
+                    <h3 class="contact-label">Email</h3>
+                    <span class="contact-value">
+                      {personalData.email}
+                    </span>
+                  </div>
+
+                </div>
+              </a>
+            )
+          }
+
+          <!-- PHONE -->
+          {
+            personalData.phone && (
+              <a
+                href={phoneUrl}
+                class="card block contact-card"
+              >
+                <div class="flex items-center gap-4">
+
+                  <div class="contact-icon">
+                    <svg
+                      class="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72l.5 3a2 2 0 0 1-.57 1.74L8.1 11.37a16 16 0 0 0 4.53 4.53l1.91-1.91a2 2 0 0 1 1.74-.57l3 .5A2 2 0 0 1 22 16.92Z" />
+                    </svg>
+                  </div>
+
+                  <div class="min-w-0">
+                    <h3 class="contact-label">Phone</h3>
+                    <span class="contact-value">
+                      {personalData.phone}
+                    </span>
+                  </div>
+
+                </div>
+              </a>
+            )
+          }
+
+          <!-- LOCATION -->
+          <div class="card contact-card">
+
+            <div class="flex items-center gap-4">
+
+              <div class="contact-icon">
                 <svg
-                  class="w-5 h-5 text-accent"
+                  class="w-5 h-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  ></path>
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.5" />
                 </svg>
               </div>
-              <div>
-                <h3 class="text-white font-semibold text-sm">Location</h3>
-                <p class="text-slate-400 text-sm">{personalData.location}</p>
+
+              <div class="min-w-0">
+                <h3 class="contact-label">Location</h3>
+                <p class="contact-value">
+                  {personalData.location}
+                </p>
               </div>
+
             </div>
+
           </div>
 
+          <!-- REDES SOCIALES -->
           {
             socialLinks.length > 0 && (
-              <div class="card">
-                <h3 class="text-white font-semibold text-sm mb-4">Where Else You Can Find Me:</h3>
+              <div class="card contact-card">
+
+                <h3 class="contact-label mb-4">
+                  Where Else You Can Find Me:
+                </h3>
+
                 <div class="flex flex-wrap gap-4">
+
                   {socialLinks.map((link) => (
                     <a
                       href={link.url}
@@ -128,50 +168,68 @@ const socialLinks = getSocialLinks(personalData as unknown as Record<string, str
                       class="contact-social-link"
                       aria-label={link.label}
                     >
-                      <iconify-icon icon={link.icon} width="20" height="20" aria-hidden="true" />
+                      <iconify-icon
+                        icon={link.icon}
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                      />
                     </a>
                   ))}
+
                 </div>
+
               </div>
             )
           }
+
         </div>
 
-        <div class="card reveal" style="transition-delay: 0.2s;">
-          <form id="contact-form" class="space-y-4" novalidate>
-            <input type="hidden" name="access_key" value={siteData.web3formsKey} />
-            <!-- Honeypot: hidden from users but bots fill it in.
-                 Web3Forms rejects any submission where this field is checked. -->
+        <!-- FORMULARIO -->
+        <div class="card reveal contact-form-card" style="transition-delay: 0.2s;">
+
+          <form id="contact-form" class="space-y-4">
+
+            <input
+              type="hidden"
+              name="access_key"
+              value={siteData.web3formsKey}
+            />
+
+            <!-- CAMPO ANTISPAM -->
             <input
               type="checkbox"
               name="botcheck"
               class="hidden"
               style="display:none;"
+              tabindex="-1"
               aria-hidden="true"
             />
+
+            <!-- NOMBRE Y EMAIL -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
               <div>
-                <label
-                  for="name"
-                  class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2"
-                  >Name</label
-                >
+                <label for="name" class="contact-field-label">
+                  Name
+                </label>
+
                 <input
                   type="text"
                   id="name"
                   name="name"
                   autocomplete="name"
                   required
-                  class="w-full bg-slate-900/60 border border-slate-700/60 rounded-lg px-4 py-3 text-white text-sm focus:outline-hidden focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent/50 transition-colors placeholder:text-slate-600"
-                  placeholder="My name…"
+                  class="contact-input"
+                  placeholder="Your name"
                 />
               </div>
+
               <div>
-                <label
-                  for="email"
-                  class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2"
-                  >Email</label
-                >
+                <label for="email" class="contact-field-label">
+                  Email
+                </label>
+
                 <input
                   type="email"
                   id="email"
@@ -180,71 +238,290 @@ const socialLinks = getSocialLinks(personalData as unknown as Record<string, str
                   inputmode="email"
                   spellcheck="false"
                   required
-                  class="w-full bg-slate-900/60 border border-slate-700/60 rounded-lg px-4 py-3 text-white text-sm focus:outline-hidden focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent/50 transition-colors placeholder:text-slate-600"
+                  class="contact-input"
                   placeholder="you@example.com"
                 />
               </div>
+
             </div>
 
+            <!-- ASUNTO -->
             <div>
-              <label
-                for="subject"
-                class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2"
-                >Subject</label
-              >
+              <label for="subject" class="contact-field-label">
+                Subject
+              </label>
+
               <input
                 type="text"
                 id="subject"
                 name="subject"
                 autocomplete="off"
                 required
-                class="w-full bg-slate-900/60 border border-slate-700/60 rounded-lg px-4 py-3 text-white text-sm focus:outline-hidden focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent/50 transition-colors placeholder:text-slate-600"
-                placeholder="Let us know…"
+                class="contact-input"
+                placeholder="What is your message about?"
               />
             </div>
 
+            <!-- MENSAJE -->
             <div>
-              <label
-                for="message"
-                class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2"
-                >Message</label
-              >
+              <label for="message" class="contact-field-label">
+                Message
+              </label>
+
               <textarea
                 id="message"
                 name="message"
                 rows="5"
                 required
-                class="w-full bg-slate-900/60 border border-slate-700/60 rounded-lg px-4 py-3 text-white text-sm focus:outline-hidden focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent/50 transition-colors resize-none placeholder:text-slate-600"
-                placeholder="What would you like to tell us?"></textarea>
+                class="contact-input contact-textarea"
+                placeholder="What would you like to tell me?"
+              ></textarea>
             </div>
 
-            <div aria-live="polite" aria-atomic="true" id="form-status" class="sr-only"></div>
-            <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2">
+            <!-- ESTADO DEL FORMULARIO -->
+            <div
+              id="form-status"
+              aria-live="polite"
+              aria-atomic="true"
+              class="sr-only"
+            ></div>
+
+            <!-- BOTON -->
+            <button
+              type="submit"
+              class="btn-primary contact-submit w-full flex items-center justify-center gap-2"
+            >
               <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="send-icon w-4 h-4"
+                class="w-4 h-4"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <path
-                  d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"
-                ></path>
-                <path d="m21.854 2.147-10.94 10.939"></path>
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
               </svg>
-              Send Message
+
+              <span>Send Message</span>
             </button>
+
           </form>
+
         </div>
+
       </div>
+
     </div>
   </div>
 </section>
 
+<style>
+
+  /* TITULO PRINCIPAL */
+  #contact .section-title {
+    color: #2F5D50;
+    background: none;
+    -webkit-text-fill-color: #2F5D50;
+  }
+
+  /* SUBTITULO */
+  #contact .contact-eyebrow {
+    color: #927E5E;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  /* TARJETAS */
+  #contact .contact-card,
+  #contact .contact-form-card {
+    background-color: #FFFDF7;
+    border: 1px solid rgba(53, 70, 56, 0.15);
+    border-radius: 0.75rem;
+  }
+
+  #contact a.contact-card {
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  #contact a.contact-card:hover {
+    transform: translateY(-2px);
+    border-color: #526B52;
+    box-shadow: 0 8px 25px rgba(53, 70, 56, 0.08);
+  }
+
+  /* ICONOS */
+  #contact .contact-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.625rem;
+
+    background-color: rgba(47, 93, 80, 0.10);
+    color: #2F5D50;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+  }
+
+  /* TITULOS DE CONTACTO */
+  #contact .contact-label {
+    color: #2F5D50;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* INFORMACION DE CONTACTO */
+  #contact .contact-value {
+    color: #647064;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  #contact a.contact-card:hover .contact-value {
+    color: #354638;
+  }
+
+  /* REDES SOCIALES */
+  #contact .contact-social-link {
+    color: #2F5D50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 0.5rem;
+    background-color: rgba(47, 93, 80, 0.08);
+
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  #contact .contact-social-link:hover {
+    color: #FFFDF7;
+    background-color: #2F5D50;
+    transform: translateY(-2px);
+  }
+
+  /* ETIQUETAS DEL FORMULARIO */
+  #contact .contact-field-label {
+    display: block;
+    color: #2F5D50;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+
+  /* CAMPOS DEL FORMULARIO */
+  #contact .contact-input {
+    display: block;
+    width: 100%;
+
+    background-color: #FAF9F5;
+    border: 1px solid #C7D9CE;
+    border-radius: 0.5rem;
+
+    padding: 0.75rem 1rem;
+
+    color: #354638;
+    font-size: 0.875rem;
+
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  #contact .contact-input::placeholder {
+    color: #7E897B;
+  }
+
+  #contact .contact-input:focus {
+    outline: none;
+    border-color: #2F5D50;
+    box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.12);
+  }
+
+  #contact .contact-textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  /* BOTON ENVIAR */
+  #contact .contact-submit {
+    background: #2F5D50;
+    color: #FFFDF7;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  #contact .contact-submit:hover {
+    background: #354638;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(47, 93, 80, 0.18);
+  }
+
+  #contact .contact-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* MENSAJES DEL FORMULARIO */
+  #contact .contact-status-success {
+    color: #2F5D50;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  #contact .contact-status-error {
+    color: #B91C1C;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* ACCESIBILIDAD */
+  #contact a:focus-visible,
+  #contact button:focus-visible {
+    outline: 2px solid #2F5D50;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #contact a.contact-card,
+    #contact .contact-social-link,
+    #contact .contact-submit {
+      transition: none;
+    }
+  }
+
+</style>
+
 <script>
+  // Animaciones de aparición.
   document.querySelectorAll('#contact .reveal').forEach((el) => {
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -255,114 +532,85 @@ const socialLinks = getSocialLinks(personalData as unknown as Record<string, str
       },
       { threshold: 0.1 }
     );
+
     io.observe(el);
   });
 
+  // Formulario de contacto.
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const status = document.getElementById('form-status') as HTMLElement | null;
-  const button = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
-  // Stash the button's original inner HTML before mutating it to "Sending…".
-  // Restored in the finally block so the button always returns to its original state,
-  // including any icon SVG, regardless of whether the request succeeded or failed.
-  const BUTTON_HTML = button?.innerHTML ?? 'Send Message';
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
 
-  function setStatus(msg: string, isError: boolean) {
+  function setStatus(message: string, isError: boolean) {
     if (!status) return;
-    status.textContent = msg;
+
+    status.textContent = message;
+
     status.className = isError
-  ? 'mt-3 text-sm text-red-300'
-  : 'mt-3 text-sm text-slate-400';
+      ? 'contact-status-error mt-3'
+      : 'contact-status-success mt-3';
   }
 
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
     if (button) {
       button.disabled = true;
-      button.textContent = 'Sending…';
+      button.textContent = 'Sending...';
     }
+
     setStatus('', false);
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        body: new FormData(form!),
+        body: new FormData(form),
       });
-      const data = (await res.json()) as { success?: boolean; message?: string };
-      if (res.ok) {
+
+      const data = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (response.ok && data.success === true) {
         setStatus("Message sent! I'll be in touch soon.", false);
-        form!.reset();
+        form.reset();
       } else {
-        setStatus(data.message ?? 'Something went wrong. Please try again.', true);
+        setStatus(
+          data.message ?? 'Something went wrong. Please try again.',
+          true
+        );
       }
     } catch {
-      setStatus('Network error. Check your connection and try again.', true);
+      setStatus(
+        'Network error. Check your connection and try again.',
+        true
+      );
     } finally {
       if (button) {
         button.disabled = false;
-        button.innerHTML = BUTTON_HTML;
+        button.innerHTML = `
+          <svg
+            class="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+          <span>Send Message</span>
+        `;
       }
     }
   });
 </script>
-
-<style>
-  .contact-social-link {
-    color: #64748b;
-    display: inline-flex;
-    align-items: center;
-    transition:
-      color 0.2s ease,
-      transform 0.2s ease;
-    border-radius: 0.125rem;
-  }
-  .contact-social-link:hover {
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
-  .contact-social-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  :global([data-theme='light']) .text-white {
-    color: black;
-  }
-  :global([data-theme='light']) #contact textarea,
-  :global([data-theme='light']) #contact input {
-    background: white !important;
-  }
-
-  #contact button.btn-primary .send-icon {
-    transition:
-      transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1),
-      opacity 200ms ease;
-    will-change: transform;
-    transform: translateX(3rem) translateY(1.25rem) scale(2);
-    opacity: 1;
-  }
-  #contact button.btn-primary:hover .send-icon {
-    transform: translateX(8rem) translateY(-3rem) scale(1);
-    opacity: 0;
-    transition-duration: 100ms;
-  }
-  #contact button.btn-primary:active .send-icon {
-    transform: translateX(8rem) translateY(-3rem) scale(1);
-    opacity: 0;
-    transition-duration: 100ms;
-  }
-  #contact .card button.btn-primary {
-    padding: 0.175rem 2rem 1.25rem;
-  }
-
-  @media (min-width: 368px) and (max-width: 1023px) {
-    #contact button.btn-primary .send-icon {
-      transform: translateX(1rem) translateY(1.25rem) scale(2);
-    }
-  }
-
-  @media (max-width: 367px) {
-    #contact button.btn-primary .send-icon {
-      transform: translateX(-1.25rem) translateY(1.25rem) scale(2);
-    }
-  }
-</style>
