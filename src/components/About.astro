@@ -1,504 +1,247 @@
-@import "tailwindcss";
+---
+## import personalData from '../data/personal.json';
 
-@theme {
-  --color-accent: rgb(48 93 80);
-  --color-highlight: rgb(142 126 100);
+\<section   id="about"   class="py-24"   style="scroll-margin-top: 80px; background-color: rgba(36, 87, 71, 0.04);" >   \<div class="container mx-auto px-4 sm\:px-6 lg\:px-8">     \<div class="max-w-4xl mx-auto">
 
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-spin-slow: spin-slow 12s linear infinite;
-}
+```
+  <!-- TITULO -->
+  <div class="text-center mb-12 reveal">
 
-@layer base {
-  :root {
-    color-scheme: light;
+    <p class="about-eyebrow">
+      Get to know me
+    </p>
 
-    /* Backgrounds */
-    --bg: #ECEBE1;
-    --bg-card: rgba(253, 252, 247, 0.96);
-    --bg-card-solid: #FDFCF7;
-    --bg-section: rgba(229, 225, 213, 0.58);
-    --bg-nav: rgba(236, 235, 225, 0.96);
-    --bg-overlay: rgba(236, 235, 225, 0.99);
-    --bg-input: #E5E1D5;
-    --bg-surface: #E5E1D5;
+    <h2 class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold mb-0">
+      About Me
+    </h2>
 
-    /* Typography */
-    --text: #3F5148;
-    --text-muted: #70776F;
-    --text-dim: #92968B;
-    --text-dimmer: #A6A69B;
+  </div>
 
-    /* Headings */
-    --heading: #305D50;
-    --heading-secondary: #25483D;
+  <!-- TARJETA PRINCIPAL -->
+  <div
+    class="card reveal"
+    style="transition-delay: 0.15s;"
+  >
 
-    /* Borders */
-    --border: rgba(63, 81, 72, 0.15);
-    --border-hover: rgba(48, 93, 80, 0.42);
+    <!-- DESCRIPCION -->
+    <p class="about-description text-lg leading-relaxed">
+      {personalData.aboutLong}
+    </p>
 
-    /* Brand colors - Moss Green */
-    --accent: #305D50;
-    --accent-dark: #25483D;
-    --accent-light: #78917F;
-    --accent-soft: #C9D2C7;
+    <!-- HABILIDADES -->
+    <div class="mt-6 flex flex-wrap gap-3">
 
-    /* Gold - Decorative details only */
-    --neon: #8E7E64;
-    --neon-glow: rgba(142, 126, 100, 0.16);
+      <span class="about-tag">Power BI</span>
+      <span class="about-tag">SQL</span>
+      <span class="about-tag">Excel</span>
+      <span class="about-tag">Process Improvement</span>
+      <span class="about-tag">Automation</span>
+      <span class="about-tag">Sustainability</span>
 
-    /* Compatibility with existing components */
-    --accent-blue: #78917F;
+    </div>
 
-    /* Scrollbar */
-    --scrollbar-track: #E5E1D5;
-    --scrollbar-thumb: #B5A58A;
-    --scrollbar-thumb-hover: #78917F;
+    <hr class="gradient-divider my-8" />
 
-    /* Footer */
-    --footer-bg: rgba(229, 225, 213, 0.98);
-    --footer-border: rgba(63, 81, 72, 0.16);
-  }
+    <!-- INFORMACION PROFESIONAL -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-  body {
-    font-family: "Inter", sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
+      <!-- ROLE -->
+      <div class="flex items-start gap-4">
 
-    background-image:
-      radial-gradient(
-        ellipse at 0% 0%,
-        rgba(120, 145, 127, 0.13) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        ellipse at 100% 100%,
-        rgba(142, 126, 100, 0.12) 0%,
-        transparent 60%
-      );
+        <div class="about-icon">
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+        </div>
 
-    background-attachment: fixed;
+        <div>
+          <h3 class="about-label">Role</h3>
+          <p class="about-value">{personalData.title}</p>
+        </div>
 
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease;
-  }
+      </div>
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
+      <!-- LOCATION -->
+      <div class="flex items-start gap-4">
 
-  .skip-link {
-    position: absolute;
-    top: -100%;
-    left: 1rem;
-    z-index: 9999;
-    padding: 0.5rem 1rem;
-    background: var(--accent);
-    color: #FDFCF7;
-    border-radius: 0 0 0.375rem 0.375rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: top 0.15s ease;
-  }
+        <div class="about-icon">
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+            />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+            />
+          </svg>
+        </div>
 
-  .skip-link:focus-visible {
-    top: 0;
-    outline: 2px solid var(--accent-light);
-    outline-offset: 2px;
-  }
+        <div>
+          <h3 class="about-label">Location</h3>
+          <p class="about-value">{personalData.location}</p>
+        </div>
 
-  h1, h2, h3, h4, h5, h6 {
-    text-wrap: balance;
-  }
+      </div>
 
-  html {
-    scroll-behavior: smooth;
-  }
+      <!-- EXPERIENCE -->
+      <div class="flex items-start gap-4">
 
-  button, [role="button"], a {
-    touch-action: manipulation;
-  }
+        <div class="about-icon">
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+        </div>
 
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
+        <div>
+          <h3 class="about-label">Experience</h3>
+          <p class="about-value">
+            {personalData.yearsExperience}
+          </p>
+        </div>
 
-  ::-webkit-scrollbar-track {
-    background: var(--scrollbar-track);
-    border-radius: 5px;
-  }
+      </div>
 
-  ::-webkit-scrollbar-thumb {
-    background: var(--scrollbar-thumb);
-    border-radius: 5px;
-  }
+      <!-- EDUCATION -->
+      <div class="flex items-start gap-4">
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--scrollbar-thumb-hover);
-  }
-}
+        <div class="about-icon">
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"
+            />
+          </svg>
+        </div>
 
-@layer utilities {
+        <div>
+          <h3 class="about-label">Education</h3>
+          <p class="about-value">{personalData.education}</p>
+        </div>
 
-  /* Gradient text - Moss Green */
-  .gradient-text {
-    background: linear-gradient(
-      135deg,
-      #25483D 0%,
-      #305D50 60%,
-      #78917F 100%
-    );
+      </div>
 
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    animation: gradient-shift 5s linear infinite;
-  }
+      <!-- VOLUNTEER -->
+      {
+        personalData.volunteer && (
+          <div class="flex items-start gap-4">
 
-  /* Section titles */
-  .section-title {
-    color: var(--heading);
-    background: none;
-    -webkit-text-fill-color: var(--heading);
-  }
+            <div class="about-icon">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+            </div>
 
-  /* Highlight text */
-  .text-highlight {
-    color: var(--accent);
-  }
+            <div>
+              <h3 class="about-label">Volunteer</h3>
+              <p class="about-value">{personalData.volunteer}</p>
+            </div>
 
-  /* Primary button */
-  .btn-primary {
-    display: inline-block;
-    position: relative;
-    padding: 0.875rem 2rem;
-
-    background: linear-gradient(
-      135deg,
-      #25483D,
-      #305D50
-    );
-
-    border-radius: 0.5rem;
-    font-weight: 600;
-    color: #FDFCF7;
-
-    transition:
-      box-shadow 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  .btn-primary:focus-visible {
-    outline: 2px solid var(--accent-light);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 4px rgba(120, 145, 127, 0.25);
-  }
-
-  .btn-primary:hover {
-    box-shadow: 0 8px 30px rgba(48, 93, 80, 0.2);
-    transform: translateY(-2px);
-  }
-
-  /* Secondary button */
-  .btn-secondary {
-    display: inline-block;
-    padding: 0.875rem 2rem;
-
-    border: 1.5px solid rgba(48, 93, 80, 0.38);
-    border-radius: 0.5rem;
-
-    font-weight: 600;
-    color: var(--text);
-
-    transition:
-      border-color 0.3s ease,
-      background 0.3s ease,
-      transform 0.3s ease;
-  }
-
-  .btn-secondary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  .btn-secondary:hover {
-    border-color: var(--accent);
-    background: rgba(120, 145, 127, 0.12);
-    transform: translateY(-2px);
-  }
-
-  /* Cards */
-  .card,
-  .card.cert-in-progress {
-    background: var(--bg-card);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--border);
-
-    box-shadow: 0 8px 28px rgba(63, 81, 72, 0.07);
-
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-
-    transition:
-      border-color 0.3s,
-      box-shadow 0.3s,
-      transform 0.3s;
-  }
-
-  .card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 8px 32px rgba(48, 93, 80, 0.12);
-  }
-
-  /* Navigation */
-  .glass-nav {
-    background: var(--bg-nav);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-
-    transition:
-      background 0.3s ease,
-      border-color 0.3s ease;
-  }
-
-  .nav-link {
-    position: relative;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    transition: color 0.25s;
-    padding-bottom: 4px;
-  }
-
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-
-    background: linear-gradient(
-      90deg,
-      #305D50,
-      #8E7E64
-    );
-
-    transition: width 0.3s ease;
-    border-radius: 1px;
-  }
-
-  .nav-link:hover {
-    color: var(--accent);
-  }
-
-  .nav-link:hover::after {
-    width: 100%;
-  }
-
-  /* Reveal animations */
-  @media (scripting: enabled) {
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition:
-        opacity 0.6s ease,
-        transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 0;
-        transform: none;
-        transition: opacity 0.3s ease;
+          </div>
+        )
       }
-    }
-  }
 
-  /* Tags */
-  .tag {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
+      <!-- PORTFOLIO -->
+      {
+        personalData.portfolioUrl && (
+          <div class="flex items-start gap-4">
 
-    background: rgba(120, 145, 127, 0.13);
-    border: 1px solid rgba(48, 93, 80, 0.2);
-    color: var(--accent);
+            <div class="about-icon">
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
 
-    border-radius: 9999px;
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-  }
+            <div>
+              <h3 class="about-label">Portfolio</h3>
 
-  /* Dividers */
-  .gradient-divider {
-    height: 1px;
+              <a
+                href={personalData.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="about-value portfolio-link"
+              >
+                {personalData.portfolioUrl.replace(/^https?:\/\//, '')}
+              </a>
 
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(48, 93, 80, 0.35),
-      rgba(142, 126, 100, 0.38),
-      transparent
-    );
+            </div>
 
-    border: none;
-  }
+          </div>
+        )
+      }
 
-  /* Text */
-  .text-body {
-    color: var(--text);
-  }
+    </div>
 
-  .text-muted {
-    color: var(--text-muted);
-  }
+  </div>
 
-  .text-dimmed {
-    color: var(--text-dim);
-  }
-}
+</div>
+```
 
-/* Animations */
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
+&#x20; \</div> \</section>
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
+\<style>   /\* SUBTITULO DECORATIVO \*/   #about .about-eyebrow {     color: #B5A58A;     font-size: 0.875rem;     font-weight: 700;     letter-spacing: 0.12em;     text-transform: uppercase;     margin-bottom: 0.75rem;   }    /\* DESCRIPCION PRINCIPAL \*/   #about .about-description {     color: var(--text);   }    /\* TITULOS DE INFORMACION \*/   #about .about-label {     color: var(--accent);     font-weight: 700;     margin-bottom: 0.25rem;   }    /\* TEXTOS DESCRIPTIVOS \*/   #about .about-value {     color: var(--text-muted);     font-size: 0.875rem;     line-height: 1.5;     overflow-wrap: anywhere;   }    /\* ENLACE DEL PORTAFOLIO \*/   #about .portfolio-link {     text-decoration: none;     transition: color 0.25s ease;   }    #about .portfolio-link\:hover {     color: var(--accent);     text-decoration: underline;     text-underline-offset: 3px;   }    /\* ICONOS \*/   #about .about-icon {     width: 2.5rem;     height: 2.5rem;     border-radius: 0.625rem;      background-color: rgba(107, 143, 113, 0.14);     color: var(--accent);      display: flex;     align-items: center;     justify-content: center;      flex-shrink: 0;     margin-top: 0.125rem;   }    /\* ETIQUETAS DE HABILIDADES \*/   #about .about-tag {     display: inline-flex;     align-items: center;      padding: 0.5rem 1rem;     border-radius: 999px;      background-color: rgba(107, 143, 113, 0.12);     color: var(--accent);      font-size: 0.875rem;     font-weight: 600;     border: 1px solid var(--accent-soft);      transition:       background-color 0.25s ease,       border-color 0.25s ease,       transform 0.25s ease;   }    #about .about-tag\:hover {     background-color: rgba(107, 143, 113, 0.20);     border-color: var(--accent-light);     transform: translateY(-2px);   } \</style>
 
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+\<script>   document.querySelectorAll('#about .reveal').forEach((el) => {      const io = new IntersectionObserver(       ([entry]) => {          if (entry.isIntersecting) {           el.classList.add('visible');           io.disconnect();         }        },       { threshold: 0.1 }     );      io.observe(el);    }); \</script>
 
-/* Page visibility */
-body.page-hidden * {
-  animation-play-state: paused !important;
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-play-state: paused !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Responsive */
-@media (max-width: 1023px) {
-  .py-24, .py-20 {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
-
-  .hero-badge-icon, .pf-badge, .pf-counter {
-    display: none !important;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 767px) {
-  header .container .gap-3 {
-    gap: 30vw !important;
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .nav-link {
-    padding-bottom: 0px;
-  }
-
-  header .container .gap-6 {
-    gap: 1rem !important;
-  }
-}
-
-/* Overlay menu */
-#overlay-menu .overlay-inner {
-  padding: 1rem 6vw 3rem;
-}
-
-/* Print / Resume */
-.print-only {
-  display: none;
-}
-
-@page {
-  size: letter;
-  margin: 0.55in 0.6in;
-}
-
-@media print {
-  .web-only {
-    display: none !important;
-  }
-
-  .print-only {
-    display: block !important;
-  }
-
-  body {
-    background: #FDFCF7 !important;
-    background-image: none !important;
-    color: #3F5148 !important;
-  }
-
-  * {
-    animation: none !important;
-    transition: none !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  astro-dev-toolbar {
-    display: none !important;
-  }
-
-  .about-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    background: rgba(48, 93, 80, 0.08);
-    color: #305D50;
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-}
