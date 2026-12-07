@@ -1,9 +1,8 @@
-```css
 @import "tailwindcss";
 
 @theme {
-  --color-accent: rgb(36 87 71);
-  --color-highlight: rgb(181 165 138);
+  --color-accent: rgb(48 93 80);
+  --color-highlight: rgb(142 126 100);
 
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -14,51 +13,51 @@
   :root {
     color-scheme: light;
 
-    /* Backgrounds - CONSERVADOS */
-    --bg: #F4F0E6;
-    --bg-card: rgba(255, 253, 247, 0.94);
-    --bg-card-solid: #FFFDF7;
-    --bg-section: rgba(229, 221, 206, 0.58);
-    --bg-nav: rgba(244, 240, 230, 0.96);
-    --bg-overlay: rgba(244, 240, 230, 0.99);
-    --bg-input: #EAE3D6;
-    --bg-surface: #E5DDCE;
+    /* Backgrounds */
+    --bg: #ECEBE1;
+    --bg-card: rgba(253, 252, 247, 0.96);
+    --bg-card-solid: #FDFCF7;
+    --bg-section: rgba(229, 225, 213, 0.58);
+    --bg-nav: rgba(236, 235, 225, 0.96);
+    --bg-overlay: rgba(236, 235, 225, 0.99);
+    --bg-input: #E5E1D5;
+    --bg-surface: #E5E1D5;
 
     /* Typography */
-    --text: #354638;
-    --text-muted: #647064;
-    --text-dim: #7E897B;
-    --text-dimmer: #9A9E8F;
+    --text: #3F5148;
+    --text-muted: #70776F;
+    --text-dim: #92968B;
+    --text-dimmer: #A6A69B;
 
     /* Headings */
-    --heading: #245747;
-    --heading-secondary: #1D483A;
+    --heading: #305D50;
+    --heading-secondary: #25483D;
 
     /* Borders */
-    --border: rgba(53, 70, 56, 0.15);
-    --border-hover: rgba(36, 87, 71, 0.42);
+    --border: rgba(63, 81, 72, 0.15);
+    --border-hover: rgba(48, 93, 80, 0.42);
 
-    /* Brand colors - Emerald Moss */
-    --accent: #245747;
-    --accent-dark: #1D483A;
-    --accent-light: #6B8F71;
-    --accent-soft: #C7D9CE;
+    /* Brand colors - Moss Green */
+    --accent: #305D50;
+    --accent-dark: #25483D;
+    --accent-light: #78917F;
+    --accent-soft: #C9D2C7;
 
     /* Gold - Decorative details only */
-    --neon: #B5A58A;
-    --neon-glow: rgba(181, 165, 138, 0.16);
+    --neon: #8E7E64;
+    --neon-glow: rgba(142, 126, 100, 0.16);
 
     /* Compatibility with existing components */
-    --accent-blue: #6B8F71;
+    --accent-blue: #78917F;
 
     /* Scrollbar */
-    --scrollbar-track: #E5DDCE;
+    --scrollbar-track: #E5E1D5;
     --scrollbar-thumb: #B5A58A;
-    --scrollbar-thumb-hover: #6B8F71;
+    --scrollbar-thumb-hover: #78917F;
 
     /* Footer */
-    --footer-bg: rgba(229, 221, 206, 0.98);
-    --footer-border: rgba(53, 70, 56, 0.16);
+    --footer-bg: rgba(229, 225, 213, 0.98);
+    --footer-border: rgba(63, 81, 72, 0.16);
   }
 
   body {
@@ -69,12 +68,12 @@
     background-image:
       radial-gradient(
         ellipse at 0% 0%,
-        rgba(107, 143, 113, 0.13) 0%,
+        rgba(120, 145, 127, 0.13) 0%,
         transparent 60%
       ),
       radial-gradient(
         ellipse at 100% 100%,
-        rgba(181, 165, 138, 0.15) 0%,
+        rgba(142, 126, 100, 0.12) 0%,
         transparent 60%
       );
 
@@ -104,7 +103,7 @@
     z-index: 9999;
     padding: 0.5rem 1rem;
     background: var(--accent);
-    color: #FFFDF7;
+    color: #FDFCF7;
     border-radius: 0 0 0.375rem 0.375rem;
     font-size: 0.875rem;
     font-weight: 600;
@@ -151,13 +150,13 @@
 
 @layer utilities {
 
-  /* Gradient text - Elegant emerald */
+  /* Gradient text - Moss Green */
   .gradient-text {
     background: linear-gradient(
       135deg,
-      #1D483A 0%,
-      #245747 60%,
-      #6B8F71 100%
+      #25483D 0%,
+      #305D50 60%,
+      #78917F 100%
     );
 
     background-size: 200% auto;
@@ -168,14 +167,14 @@
     animation: gradient-shift 5s linear infinite;
   }
 
-  /* Section titles - Consistent emerald */
+  /* Section titles */
   .section-title {
     color: var(--heading);
     background: none;
     -webkit-text-fill-color: var(--heading);
   }
 
-  /* Highlight text - Emerald, not gold */
+  /* Highlight text */
   .text-highlight {
     color: var(--accent);
   }
@@ -188,13 +187,13 @@
 
     background: linear-gradient(
       135deg,
-      #1D483A,
-      #245747
+      #25483D,
+      #305D50
     );
 
     border-radius: 0.5rem;
     font-weight: 600;
-    color: #FFFDF7;
+    color: #FDFCF7;
 
     transition:
       box-shadow 0.3s ease,
@@ -204,11 +203,11 @@
   .btn-primary:focus-visible {
     outline: 2px solid var(--accent-light);
     outline-offset: 3px;
-    box-shadow: 0 0 0 4px rgba(107, 143, 113, 0.25);
+    box-shadow: 0 0 0 4px rgba(120, 145, 127, 0.25);
   }
 
   .btn-primary:hover {
-    box-shadow: 0 8px 30px rgba(36, 87, 71, 0.2);
+    box-shadow: 0 8px 30px rgba(48, 93, 80, 0.2);
     transform: translateY(-2px);
   }
 
@@ -217,7 +216,7 @@
     display: inline-block;
     padding: 0.875rem 2rem;
 
-    border: 1.5px solid rgba(36, 87, 71, 0.38);
+    border: 1.5px solid rgba(48, 93, 80, 0.38);
     border-radius: 0.5rem;
 
     font-weight: 600;
@@ -236,7 +235,7 @@
 
   .btn-secondary:hover {
     border-color: var(--accent);
-    background: rgba(107, 143, 113, 0.12);
+    background: rgba(120, 145, 127, 0.12);
     transform: translateY(-2px);
   }
 
@@ -248,7 +247,7 @@
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--border);
 
-    box-shadow: 0 8px 28px rgba(53, 70, 56, 0.07);
+    box-shadow: 0 8px 28px rgba(63, 81, 72, 0.07);
 
     border-radius: 0.75rem;
     padding: 1.5rem;
@@ -261,7 +260,7 @@
 
   .card:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 8px 32px rgba(36, 87, 71, 0.12);
+    box-shadow: 0 8px 32px rgba(48, 93, 80, 0.12);
   }
 
   /* Navigation */
@@ -296,8 +295,8 @@
 
     background: linear-gradient(
       90deg,
-      #245747,
-      #6B8F71
+      #305D50,
+      #8E7E64
     );
 
     transition: width 0.3s ease;
@@ -341,8 +340,8 @@
     display: inline-block;
     padding: 0.25rem 0.75rem;
 
-    background: rgba(107, 143, 113, 0.13);
-    border: 1px solid rgba(36, 87, 71, 0.2);
+    background: rgba(120, 145, 127, 0.13);
+    border: 1px solid rgba(48, 93, 80, 0.2);
     color: var(--accent);
 
     border-radius: 9999px;
@@ -351,15 +350,15 @@
     letter-spacing: 0.03em;
   }
 
-  /* Dividers - Gold only as a subtle detail */
+  /* Dividers */
   .gradient-divider {
     height: 1px;
 
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(36, 87, 71, 0.35),
-      rgba(181, 165, 138, 0.38),
+      rgba(48, 93, 80, 0.35),
+      rgba(142, 126, 100, 0.38),
       transparent
     );
 
@@ -474,9 +473,9 @@ body.page-hidden * {
   }
 
   body {
-    background: #FFFDF7 !important;
+    background: #FDFCF7 !important;
     background-image: none !important;
-    color: #354638 !important;
+    color: #3F5148 !important;
   }
 
   * {
@@ -497,10 +496,9 @@ body.page-hidden * {
     align-items: center;
     padding: 0.5rem 1rem;
     border-radius: 999px;
-    background: rgba(36, 87, 71, 0.08);
-    color: #245747;
+    background: rgba(48, 93, 80, 0.08);
+    color: #305D50;
     font-weight: 600;
     font-size: 0.9rem;
   }
 }
-```
