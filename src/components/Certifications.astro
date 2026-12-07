@@ -1,3 +1,4 @@
+```astro
 ---
 import certificationsData from '../data/certifications.json';
 
@@ -29,17 +30,11 @@ function cardModClass(type: CertType) {
     <!-- ENCABEZADO -->
     <div class="text-center mb-10 reveal">
 
-      <p
-        class="text-sm font-semibold tracking-widest uppercase mb-3"
-        style="color: #B8863B;"
-      >
+      <p class="cert-eyebrow">
         Credentials
       </p>
 
-      <h2
-        class="text-3xl sm:text-4xl lg:text-5xl font-bold"
-        style="color: #176B52;"
-      >
+      <h2 class="section-title text-3xl sm:text-4xl lg:text-5xl font-bold mb-0">
         Certifications
       </h2>
 
@@ -108,11 +103,8 @@ function cardModClass(type: CertType) {
                     type === 'in-progress' ? (
 
                       <span class="in-progress-label">
-
                         <span class="ip-pulse"></span>
-
                         Actively Studying
-
                       </span>
 
                     ) : cert.credentialUrl ? (
@@ -123,7 +115,6 @@ function cardModClass(type: CertType) {
                         rel="noopener noreferrer"
                         class="certificate-link"
                       >
-
                         View Certificate
 
                         <svg
@@ -140,7 +131,6 @@ function cardModClass(type: CertType) {
                             d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                           />
                         </svg>
-
                       </a>
 
                     ) : null
@@ -164,11 +154,20 @@ function cardModClass(type: CertType) {
 
 <style>
 
-  /* TARJETAS */
+  /* SUBTITULO */
+  #certifications .cert-eyebrow {
+    color: #B5A58A;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
 
+  /* TARJETAS */
   #certifications .certification-card {
     background-color: #FAF9F5;
-    border: 1px solid #E2E8E0;
+    border: 1px solid #E5DDCE;
     border-radius: 14px;
     transition:
       border-color 0.3s ease,
@@ -178,11 +177,10 @@ function cardModClass(type: CertType) {
 
   #certifications .certification-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(23, 107, 82, 0.08);
+    box-shadow: 0 10px 30px rgba(36, 87, 71, 0.09);
   }
 
   /* TITULOS */
-
   #certifications .cert-title {
     color: #245747;
     font-size: 1rem;
@@ -192,13 +190,12 @@ function cardModClass(type: CertType) {
   }
 
   #certifications .certification-card:hover .cert-title {
-    color: #176B52;
+    color: #1D483A;
   }
 
   /* INSTITUCIONES */
-
   #certifications .cert-issuer {
-    color: #176B52;
+    color: #496D59;
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -206,42 +203,21 @@ function cardModClass(type: CertType) {
   }
 
   #certifications .cert-pro-dev .cert-issuer {
-    color: #C2410C;
+    color: #8A7150;
   }
 
   #certifications .cert-in-progress .cert-issuer {
-    color: #2563EB;
+    color: #54745D;
   }
 
   /* DESCRIPCIONES */
-
   #certifications .cert-description {
-    color: #475569;
+    color: #647064;
     font-size: 0.875rem;
     line-height: 1.75;
   }
 
-  /* LEYENDA */
-
-  #certifications .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: #475569;
-  }
-
-  #certifications .legend-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
   /* ESTADOS */
-
   #certifications .cert-badge {
     display: inline-flex;
     align-items: center;
@@ -255,43 +231,38 @@ function cardModClass(type: CertType) {
     border: 1px solid;
   }
 
-  /* COMPLETADO - VERDE */
-
+  /* COMPLETADO */
   #certifications .badge-earned {
-    background-color: #DCFCE7;
-    color: #15803D;
-    border-color: #86EFAC;
+    background-color: #E5EEE7;
+    color: #245747;
+    border-color: #C7D9CE;
   }
 
-  /* DESARROLLO PROFESIONAL - NARANJA */
-
+  /* DESARROLLO PROFESIONAL */
   #certifications .badge-pro-dev {
-    background-color: #FFEDD5;
-    color: #C2410C;
-    border-color: #FDBA74;
+    background-color: #F1EADF;
+    color: #806B4D;
+    border-color: #DCCDB6;
   }
 
-  /* EN PROGRESO - AZUL */
-
+  /* EN PROGRESO */
   #certifications .badge-in-progress {
-    background-color: #DBEAFE;
-    color: #2563EB;
-    border-color: #93C5FD;
+    background-color: #EAF0E9;
+    color: #54745D;
+    border-color: #C7D9CE;
   }
 
-  /* PUNTO AZUL */
-
+  /* PUNTO ANIMADO */
   #certifications .badge-pulse-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #2563EB;
+    background-color: #54745D;
     display: inline-block;
     animation: badge-dot-pulse 1.6s ease-in-out infinite;
   }
 
   /* ETIQUETA COURSE */
-
   #certifications .issuer-tag {
     display: inline-block;
     margin-left: 0.4rem;
@@ -299,40 +270,38 @@ function cardModClass(type: CertType) {
     border-radius: 4px;
     font-size: 0.65rem;
     font-weight: 700;
-    background-color: #FFEDD5;
-    color: #C2410C;
-    border: 1px solid #FDBA74;
+    background-color: #F1EADF;
+    color: #806B4D;
+    border: 1px solid #DCCDB6;
   }
 
   /* BORDES SEGUN ESTADO */
-
   #certifications .cert-earned {
     border-color: #C7D9CE;
   }
 
   #certifications .cert-pro-dev {
-    border-color: #FED7AA;
+    border-color: #DCCDB6;
   }
 
   #certifications .cert-in-progress {
-    border: 1px dashed #93C5FD;
-    background-color: #F8FBFF;
+    border: 1px dashed #AFC4B2;
+    background-color: #F8FAF6;
   }
 
   #certifications .cert-earned:hover {
-    border-color: #15803D;
+    border-color: #245747;
   }
 
   #certifications .cert-pro-dev:hover {
-    border-color: #EA580C;
+    border-color: #B5A58A;
   }
 
   #certifications .cert-in-progress:hover {
-    border-color: #2563EB;
+    border-color: #6B8F71;
   }
 
   /* PARTE INFERIOR */
-
   #certifications .cert-footer {
     display: flex;
     align-items: center;
@@ -340,22 +309,21 @@ function cardModClass(type: CertType) {
     flex-wrap: wrap;
     gap: 0.75rem;
     padding-top: 0.75rem;
-    border-top: 1px solid #E2E8F0;
+    border-top: 1px solid #E5DDCE;
   }
 
   #certifications .cert-date {
-    color: #475569;
+    color: #647064;
     font-size: 0.75rem;
     font-family: monospace;
   }
 
   /* ENLACE DEL CERTIFICADO */
-
   #certifications .certificate-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    color: #176B52;
+    color: #245747;
     font-size: 0.75rem;
     font-weight: 700;
     text-decoration: none;
@@ -363,26 +331,26 @@ function cardModClass(type: CertType) {
   }
 
   #certifications .certificate-link:hover {
-    color: #0F513E;
+    color: #1D483A;
     text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* ESTUDIANDO */
-
   #certifications .in-progress-label {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: #2563EB;
+    color: #54745D;
   }
 
   #certifications .ip-pulse {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background-color: #2563EB;
+    background-color: #6B8F71;
     display: inline-block;
     animation: badge-dot-pulse 1.6s ease-in-out infinite;
   }
@@ -427,3 +395,4 @@ function cardModClass(type: CertType) {
 
   });
 </script>
+```
