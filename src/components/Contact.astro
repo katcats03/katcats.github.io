@@ -24,7 +24,12 @@ const socialLinks = getSocialLinks(personalData as unknown as Record<string, str
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="space-y-4 reveal" style="transition-delay: 0.1s;">
           {personalData.email && (
-            <a href={`mailto:${personalData.email}`} class="card block">
+            <a
+  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalData.email)}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="card block"
+>
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
                   <svg
@@ -264,7 +269,9 @@ const socialLinks = getSocialLinks(personalData as unknown as Record<string, str
   function setStatus(msg: string, isError: boolean) {
     if (!status) return;
     status.textContent = msg;
-    status.className = isError ? 'mt-3 text-sm text-red-400' : 'mt-3 text-sm text-green-400';
+    status.className = isError
+  ? 'mt-3 text-sm text-red-300'
+  : 'mt-3 text-sm text-slate-400';
   }
 
   form?.addEventListener('submit', async (e) => {
