@@ -1,8 +1,8 @@
-
+```css
 @import "tailwindcss";
 
 @theme {
-  --color-accent: rgb(53 70 56);
+  --color-accent: rgb(36 87 71);
   --color-highlight: rgb(181 165 138);
 
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -14,7 +14,7 @@
   :root {
     color-scheme: light;
 
-    /* Backgrounds */
+    /* Backgrounds - CONSERVADOS */
     --bg: #F4F0E6;
     --bg-card: rgba(255, 253, 247, 0.94);
     --bg-card-solid: #FFFDF7;
@@ -30,20 +30,31 @@
     --text-dim: #7E897B;
     --text-dimmer: #9A9E8F;
 
+    /* Headings */
+    --heading: #245747;
+    --heading-secondary: #1D483A;
+
     /* Borders */
     --border: rgba(53, 70, 56, 0.15);
-    --border-hover: rgba(82, 107, 82, 0.48);
+    --border-hover: rgba(36, 87, 71, 0.42);
 
-    /* Brand colors */
-    --accent: #354638;
-    --accent-blue: #84947A;
+    /* Brand colors - Emerald Moss */
+    --accent: #245747;
+    --accent-dark: #1D483A;
+    --accent-light: #6B8F71;
+    --accent-soft: #C7D9CE;
+
+    /* Gold - Decorative details only */
     --neon: #B5A58A;
-    --neon-glow: rgba(181, 165, 138, 0.22);
+    --neon-glow: rgba(181, 165, 138, 0.16);
+
+    /* Compatibility with existing components */
+    --accent-blue: #6B8F71;
 
     /* Scrollbar */
     --scrollbar-track: #E5DDCE;
     --scrollbar-thumb: #B5A58A;
-    --scrollbar-thumb-hover: #84947A;
+    --scrollbar-thumb-hover: #6B8F71;
 
     /* Footer */
     --footer-bg: rgba(229, 221, 206, 0.98);
@@ -58,7 +69,7 @@
     background-image:
       radial-gradient(
         ellipse at 0% 0%,
-        rgba(132, 148, 122, 0.13) 0%,
+        rgba(107, 143, 113, 0.13) 0%,
         transparent 60%
       ),
       radial-gradient(
@@ -103,7 +114,7 @@
 
   .skip-link:focus-visible {
     top: 0;
-    outline: 2px solid #526B52;
+    outline: 2px solid var(--accent-light);
     outline-offset: 2px;
   }
 
@@ -140,13 +151,13 @@
 
 @layer utilities {
 
-  /* Gradient text */
+  /* Gradient text - Elegant emerald */
   .gradient-text {
     background: linear-gradient(
       135deg,
-      #354638 0%,
-      #526B52 55%,
-      #B5A58A 100%
+      #1D483A 0%,
+      #245747 60%,
+      #6B8F71 100%
     );
 
     background-size: 200% auto;
@@ -157,18 +168,16 @@
     animation: gradient-shift 5s linear infinite;
   }
 
-  
-/* Section titles */
+  /* Section titles - Consistent emerald */
+  .section-title {
+    color: var(--heading);
+    background: none;
+    -webkit-text-fill-color: var(--heading);
+  }
 
-.section-title {
-  color: #2F5D50;
-  background: none;
-  -webkit-text-fill-color: #2F5D50;
-}
-
-
+  /* Highlight text - Emerald, not gold */
   .text-highlight {
-    color: #927E5E;
+    color: var(--accent);
   }
 
   /* Primary button */
@@ -179,8 +188,8 @@
 
     background: linear-gradient(
       135deg,
-      #354638,
-      #526B52
+      #1D483A,
+      #245747
     );
 
     border-radius: 0.5rem;
@@ -193,13 +202,13 @@
   }
 
   .btn-primary:focus-visible {
-    outline: 2px solid #526B52;
+    outline: 2px solid var(--accent-light);
     outline-offset: 3px;
-    box-shadow: 0 0 0 4px rgba(82, 107, 82, 0.3);
+    box-shadow: 0 0 0 4px rgba(107, 143, 113, 0.25);
   }
 
   .btn-primary:hover {
-    box-shadow: 0 8px 30px rgba(53, 70, 56, 0.2);
+    box-shadow: 0 8px 30px rgba(36, 87, 71, 0.2);
     transform: translateY(-2px);
   }
 
@@ -208,7 +217,7 @@
     display: inline-block;
     padding: 0.875rem 2rem;
 
-    border: 1.5px solid rgba(53, 70, 56, 0.38);
+    border: 1.5px solid rgba(36, 87, 71, 0.38);
     border-radius: 0.5rem;
 
     font-weight: 600;
@@ -226,8 +235,8 @@
   }
 
   .btn-secondary:hover {
-    border-color: #526B52;
-    background: rgba(132, 148, 122, 0.14);
+    border-color: var(--accent);
+    background: rgba(107, 143, 113, 0.12);
     transform: translateY(-2px);
   }
 
@@ -252,7 +261,7 @@
 
   .card:hover {
     border-color: var(--border-hover);
-    box-shadow: 0 8px 32px rgba(82, 107, 82, 0.13);
+    box-shadow: 0 8px 32px rgba(36, 87, 71, 0.12);
   }
 
   /* Navigation */
@@ -287,8 +296,8 @@
 
     background: linear-gradient(
       90deg,
-      #526B52,
-      #B5A58A
+      #245747,
+      #6B8F71
     );
 
     transition: width 0.3s ease;
@@ -296,7 +305,7 @@
   }
 
   .nav-link:hover {
-    color: var(--text);
+    color: var(--accent);
   }
 
   .nav-link:hover::after {
@@ -332,9 +341,9 @@
     display: inline-block;
     padding: 0.25rem 0.75rem;
 
-    background: rgba(132, 148, 122, 0.15);
-    border: 1px solid rgba(53, 70, 56, 0.2);
-    color: #354638;
+    background: rgba(107, 143, 113, 0.13);
+    border: 1px solid rgba(36, 87, 71, 0.2);
+    color: var(--accent);
 
     border-radius: 9999px;
     font-size: 0.7rem;
@@ -342,15 +351,15 @@
     letter-spacing: 0.03em;
   }
 
-  /* Dividers */
+  /* Dividers - Gold only as a subtle detail */
   .gradient-divider {
     height: 1px;
 
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(53, 70, 56, 0.4),
-      rgba(181, 165, 138, 0.48),
+      rgba(36, 87, 71, 0.35),
+      rgba(181, 165, 138, 0.38),
       transparent
     );
 
@@ -373,18 +382,30 @@
 
 /* Animations */
 @keyframes gradient-shift {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
 }
 
 @keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Page visibility */
@@ -470,14 +491,16 @@ body.page-hidden * {
   astro-dev-toolbar {
     display: none !important;
   }
+
   .about-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  background: rgba(47, 93, 80, 0.08);
-  color: #2F5D50;
-  font-weight: 600;
-  font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: rgba(36, 87, 71, 0.08);
+    color: #245747;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
 }
-}
+```
